@@ -1,0 +1,1948 @@
+{
+  "_id": "b0ijU7EKH",
+  "name": "AV1 ffmpeg (v19.5 - adaptive quality, target 82, 8-frame gate, no rewrite unless transcoded)",
+  "description": "AV1 ffmpeg (v19.5 - adaptive quality, target 82, 8-frame gate, no rewrite unless transcoded)",
+  "tags": "",
+  "flowPlugins": [
+    {
+      "name": "Disable Fallback to CPU",
+      "sourceRepo": "Community",
+      "pluginName": "setFlowVariable",
+      "version": "1.0.0",
+      "inputsDB": {
+        "variable": "fallbackToCPUEncoding",
+        "value": "false"
+      },
+      "fpEnabled": true,
+      "id": "QXYPbzS2g",
+      "position": {
+        "x": 394.62377453887166,
+        "y": 283.44090810897274
+      }
+    },
+    {
+      "name": "Set Original File",
+      "sourceRepo": "Community",
+      "pluginName": "setOriginalFile",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "Qidd_674a",
+      "position": {
+        "x": 1135.78846116852,
+        "y": 634.5943095369059
+      }
+    },
+    {
+      "name": "Fallback to CPU enabled?",
+      "sourceRepo": "Community",
+      "pluginName": "checkFlowVariable",
+      "version": "1.0.0",
+      "inputsDB": {
+        "variable": "{{args.variables.user.fallbackToCPUEncoding}}",
+        "value": "true"
+      },
+      "fpEnabled": true,
+      "id": "uhQU7A3rb",
+      "position": {
+        "x": 1134.0062533497226,
+        "y": 995.104998071212
+      }
+    },
+    {
+      "name": "Disable Fallback to CPU",
+      "sourceRepo": "Community",
+      "pluginName": "setFlowVariable",
+      "version": "1.0.0",
+      "inputsDB": {
+        "variable": "fallbackToCPUEncoding",
+        "value": "false"
+      },
+      "fpEnabled": true,
+      "id": "dW70GqibQ",
+      "position": {
+        "x": 1323.3543538993467,
+        "y": 634.6842503932891
+      }
+    },
+    {
+      "name": "Enable Fallback to CPU",
+      "sourceRepo": "Community",
+      "pluginName": "setFlowVariable",
+      "version": "1.0.0",
+      "inputsDB": {
+        "variable": "fallbackToCPUEncoding",
+        "value": "true"
+      },
+      "fpEnabled": true,
+      "id": "aG5o49JhG",
+      "position": {
+        "x": 844.6138294034108,
+        "y": 98.4449966646622
+      }
+    },
+    {
+      "name": "Disable Fallback to CPU",
+      "sourceRepo": "Community",
+      "pluginName": "setFlowVariable",
+      "version": "1.0.0",
+      "inputsDB": {
+        "variable": "fallbackToCPUEncoding",
+        "value": "false"
+      },
+      "fpEnabled": true,
+      "id": "xrDfwVEve",
+      "position": {
+        "x": 75.87971399477186,
+        "y": 398.4372615593037
+      }
+    },
+    {
+      "name": "Skip File Size Check?",
+      "sourceRepo": "Community",
+      "pluginName": "checkFlowVariable",
+      "version": "1.0.0",
+      "inputsDB": {
+        "variable": "{{args.variables.user.checkFileSize}}",
+        "value": "false"
+      },
+      "fpEnabled": true,
+      "id": "64aLTGDms",
+      "position": {
+        "x": 76.21960076551096,
+        "y": 445.1209449344657
+      }
+    },
+    {
+      "name": "Disable File Size Check",
+      "sourceRepo": "Community",
+      "pluginName": "setFlowVariable",
+      "version": "1.0.0",
+      "inputsDB": {
+        "variable": "checkFileSize",
+        "value": "false"
+      },
+      "fpEnabled": true,
+      "id": "Hy3PLTH5c",
+      "position": {
+        "x": 381.31815859918265,
+        "y": 775.9530860304438
+      }
+    },
+    {
+      "name": "Enable File Size Check",
+      "sourceRepo": "Community",
+      "pluginName": "setFlowVariable",
+      "version": "1.0.0",
+      "inputsDB": {
+        "variable": "checkFileSize",
+        "value": "true"
+      },
+      "fpEnabled": true,
+      "id": "Zpb-Rq9dL",
+      "position": {
+        "x": 844.2014928550685,
+        "y": 50
+      }
+    },
+    {
+      "name": "Is Nvidia (NVENC) Worker?",
+      "sourceRepo": "Community",
+      "pluginName": "checkFlowVariable",
+      "version": "1.0.0",
+      "inputsDB": {
+        "variable": "{{args.nodeHardwareType}}",
+        "value": "nvenc,-"
+      },
+      "fpEnabled": true,
+      "id": "y3jB07izx",
+      "position": {
+        "x": 931.847749926558,
+        "y": 489.90213251035925
+      }
+    },
+    {
+      "name": "Is Intel QSV Worker?",
+      "sourceRepo": "Community",
+      "pluginName": "checkFlowVariable",
+      "version": "1.0.0",
+      "inputsDB": {
+        "variable": "{{args.nodeHardwareType}}",
+        "value": "qsv,-"
+      },
+      "fpEnabled": true,
+      "id": "xAeeT9e66",
+      "position": {
+        "x": 693.9356397024193,
+        "y": 474.29675982817025
+      }
+    },
+    {
+      "name": "Is CPU Worker?",
+      "sourceRepo": "Community",
+      "pluginName": "checkFlowVariable",
+      "version": "1.0.0",
+      "inputsDB": {
+        "variable": "{{args.workerType}}",
+        "value": "transcodecpu"
+      },
+      "fpEnabled": true,
+      "id": "7Dq5MXQVh",
+      "position": {
+        "x": 1345.2504796460798,
+        "y": 401.36701510989417
+      }
+    },
+    {
+      "name": "Custom Arguments",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommandCustomArguments",
+      "version": "1.0.0",
+      "inputsDB": {
+        "outputArguments": "-crf 24 -preset 8 -svtav1-params lp=3:pin=3",
+        "inputArguments": ""
+      },
+      "fpEnabled": true,
+      "id": "N8IIn5XWd",
+      "position": {
+        "x": 1321.952252946021,
+        "y": 785.9513369192991
+      }
+    },
+    {
+      "name": "Set Video Encoder",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommandSetVideoEncoder",
+      "version": "1.0.0",
+      "inputsDB": {
+        "outputCodec": "av1",
+        "ffmpegPreset": "veryslow",
+        "hardwareType": "auto",
+        "ffmpegQuality": "{{{args.variables.user.crf}}}",
+        "hardwareEncoding": "false",
+        "hardwareDecoding": "false",
+        "forceEncoding": "true",
+        "ffmpegPresetEnabled": "false",
+        "ffmpegQualityEnabled": "false"
+      },
+      "fpEnabled": true,
+      "id": "V5MYnMd3a",
+      "position": {
+        "x": 1321.6684366959998,
+        "y": 693.4977466415759
+      }
+    },
+    {
+      "name": "STV-AV1 (CPU) Pipeline",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "DgGzWT4QT",
+      "position": {
+        "x": 1323.4802138937143,
+        "y": 581.5425251938423
+      }
+    },
+    {
+      "name": "Custom Arguments",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommandCustomArguments",
+      "version": "1.0.0",
+      "inputsDB": {
+        "outputArguments": "-multipass 2 -cq {{{args.variables.user.qual}}} -rc-lookahead 32 -b_adapt true -a53cc 0 -preset 18",
+        "inputArguments": "-hwaccel cuda"
+      },
+      "fpEnabled": true,
+      "id": "t8fL-qwY0",
+      "position": {
+        "x": 932.1414272957747,
+        "y": 788.6291236177287
+      }
+    },
+    {
+      "name": "Set Video Encoder",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommandSetVideoEncoder",
+      "version": "1.0.0",
+      "inputsDB": {
+        "outputCodec": "av1",
+        "ffmpegPreset": "veryslow",
+        "hardwareType": "nvenc",
+        "ffmpegQuality": "{{{args.variables.user.crf}}}",
+        "hardwareEncoding": "true",
+        "hardwareDecoding": "false",
+        "forceEncoding": "true",
+        "ffmpegPresetEnabled": "false",
+        "ffmpegQualityEnabled": "false"
+      },
+      "fpEnabled": true,
+      "id": "-zbbFD_c8",
+      "position": {
+        "x": 931.5374381345564,
+        "y": 700.5893084412932
+      }
+    },
+    {
+      "name": "NVENC Pipeline",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "mNvrCpnHU",
+      "position": {
+        "x": 930.3305501450056,
+        "y": 633.2140176453692
+      }
+    },
+    {
+      "name": "Check Intel (QSV)",
+      "sourceRepo": "Community",
+      "pluginName": "checkNodeHardwareEncoder",
+      "version": "1.0.0",
+      "inputsDB": {
+        "hardwareEncoder": "av1_qsv"
+      },
+      "fpEnabled": true,
+      "id": "l0b40YBa-",
+      "position": {
+        "x": 694.6719343254176,
+        "y": 534.681554684126
+      }
+    },
+    {
+      "name": "Custom Arguments",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommandCustomArguments",
+      "version": "1.0.0",
+      "inputsDB": {
+        "outputArguments": "-max_muxing_queue_size 1024 -global_quality {{{args.variables.user.qual}}} -preset veryslow",
+        "inputArguments": ""
+      },
+      "fpEnabled": true,
+      "id": "2mA1B19I3",
+      "position": {
+        "x": 692.7891391485286,
+        "y": 789.8235903638033
+      }
+    },
+    {
+      "name": "Input File",
+      "sourceRepo": "Community",
+      "pluginName": "inputFile",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "y4lqcdrho",
+      "position": {
+        "x": 517.055767274723,
+        "y": 52.19984524552001
+      }
+    },
+    {
+      "name": "Check Video Codec",
+      "sourceRepo": "Community",
+      "pluginName": "checkVideoCodec",
+      "version": "1.0.0",
+      "inputsDB": {
+        "codec": "av1"
+      },
+      "fpEnabled": true,
+      "id": "x4UqtuCK9",
+      "position": {
+        "x": 473.8552053142092,
+        "y": 125.73150676541132
+      }
+    },
+    {
+      "name": "Begin Command",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommandStart",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "6a0HyfVUa",
+      "position": {
+        "x": 843.4818086267804,
+        "y": 143.6664003991113
+      }
+    },
+    {
+      "name": "Execute",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommandExecute",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "OBbLCZ8SO",
+      "position": {
+        "x": 933.1,
+        "y": 1083
+      }
+    },
+    {
+      "name": "Set Video Encoder",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommandSetVideoEncoder",
+      "version": "1.0.0",
+      "inputsDB": {
+        "outputCodec": "av1",
+        "ffmpegPreset": "veryslow",
+        "hardwareType": "qsv",
+        "ffmpegQuality": "{{{args.variables.user.crf}}}",
+        "hardwareEncoding": "true",
+        "hardwareDecoding": "false",
+        "forceEncoding": "true",
+        "ffmpegPresetEnabled": "false",
+        "ffmpegQualityEnabled": "false"
+      },
+      "fpEnabled": true,
+      "id": "nvhiecc42",
+      "position": {
+        "x": 694.1684699396656,
+        "y": 693.9115217428633
+      }
+    },
+    {
+      "name": "Set Container",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommandSetContainer",
+      "version": "1.0.0",
+      "inputsDB": {
+        "forceConform": "true"
+      },
+      "fpEnabled": true,
+      "id": "5sziHU00e",
+      "position": {
+        "x": 932.5036871675352,
+        "y": 903.4005444581188
+      }
+    },
+    {
+      "name": "Replace Original File",
+      "sourceRepo": "Community",
+      "pluginName": "replaceOriginalFile",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "xG56Of7cp",
+      "position": {
+        "x": 50,
+        "y": 595.1448902049323
+      }
+    },
+    {
+      "name": "Check Video Resolution",
+      "sourceRepo": "Community",
+      "pluginName": "checkVideoResolution",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "Fipyujmi9",
+      "position": {
+        "x": 844.5743844253076,
+        "y": 219.187509969448
+      }
+    },
+    {
+      "name": "Reorder Streams",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommandRorderStreams",
+      "version": "1.0.0",
+      "inputsDB": {
+        "languages": "jpn,eng,ukr,rus"
+      },
+      "fpEnabled": true,
+      "id": "JGSpkpZJZ",
+      "position": {
+        "x": 933.1,
+        "y": 1023
+      }
+    },
+    {
+      "name": "Compare File Size",
+      "sourceRepo": "Community",
+      "pluginName": "compareFileSize",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "abUXrdfpu",
+      "position": {
+        "x": 179.24419080755098,
+        "y": 519.4106417753279
+      }
+    },
+    {
+      "name": "Set Original File",
+      "sourceRepo": "Community",
+      "pluginName": "setOriginalFile",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "nlAVmhQV3",
+      "position": {
+        "x": 229.6,
+        "y": 330
+      }
+    },
+    {
+      "name": "Set Quality (anime-aware, <=1080p) [both calibrated]",
+      "sourceRepo": "Community",
+      "pluginName": "customFunction",
+      "version": "1.0.0",
+      "inputsDB": {
+        "code": "module.exports = async (args) => {\n\n  const ANIME_DIR_REGEX = /(^|[/\\\\])anime[^/\\\\]*[/\\\\]/i;\n  const ANIME_QUAL = 19;   // calibrated via ssimulacra2_rs, 2026-08-03\n  const NORMAL_QUAL = 19;  // calibrated via ssimulacra2_rs, 2026-08-03\n                          // (The Batman 2022 remux, 19.9 Mbps AVC, 3 scenes,\n                          //  all >=90 at q19; ~80% size reduction, transparent)\n\n  const path = String(\n    (args.originalLibraryFile && args.originalLibraryFile._id) || args.inputFileObj._id,\n  );\n  const isAnime = ANIME_DIR_REGEX.test(path);\n  args.variables.user.qual = isAnime ? ANIME_QUAL : NORMAL_QUAL;\n  args.jobLog(`Quality (<=1080p): ${isAnime ? 'anime' : 'live-action'} profile -> qual=${args.variables.user.qual}`);\n\n  return { outputFileObj: args.inputFileObj, outputNumber: 1, variables: args.variables };\n};\n"
+      },
+      "fpEnabled": true,
+      "id": "Ez7vZw4ja",
+      "position": {
+        "x": 691.4198034438633,
+        "y": 308.07525448022534
+      }
+    },
+    {
+      "name": "Set Quality (anime-aware, >=1440p) [calibrated]",
+      "sourceRepo": "Community",
+      "pluginName": "customFunction",
+      "version": "1.0.0",
+      "inputsDB": {
+        "code": "module.exports = async (args) => {\n\n  const ANIME_DIR_REGEX = /(^|[/\\\\])anime[^/\\\\]*[/\\\\]/i;\n  // Calibrated 2026-08-04 via ssimulacra2_rs against Chernobyl S01E01\n  // (2160p HDR10 remux, ~57 Mbps, 3 scenes). All clips scored 86.5-88.8 at\n  // q19 and clustered tightly; ref-vs-q19 pixel diff was mean 0.45 / p99 3\n  // on 0-255, i.e. visually indistinguishable.\n  //\n  // CONFIDENCE NOTE: lower than the 1080p numbers. Scoring HDR requires\n  // tone-mapping to SDR first, which caps the achievable score - nothing\n  // reached 90 at any quality level, including q16. Read as a measurement\n  // ceiling, not real degradation, but it is an inference rather than a\n  // clean result. Anime 4K remains untested (no such files in library).\n  const ANIME_QUAL = 19;   // inherits the live-action number; no anime 4K to test\n  const NORMAL_QUAL = 19;  // calibrated, see note above\n\n  const path = String(\n    (args.originalLibraryFile && args.originalLibraryFile._id) || args.inputFileObj._id,\n  );\n  const isAnime = ANIME_DIR_REGEX.test(path);\n  args.variables.user.qual = isAnime ? ANIME_QUAL : NORMAL_QUAL;\n  args.jobLog(`Quality (>=1440p): ${isAnime ? 'anime' : 'live-action'} profile -> qual=${args.variables.user.qual}`);\n\n  return { outputFileObj: args.inputFileObj, outputNumber: 1, variables: args.variables };\n};\n"
+      },
+      "fpEnabled": true,
+      "id": "_aMYfUDQM",
+      "position": {
+        "x": 1067.797919876648,
+        "y": 300.8702919263684
+      }
+    },
+    {
+      "name": "Set Original File",
+      "sourceRepo": "Community",
+      "pluginName": "setOriginalFile",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "wFa2GjtyQ",
+      "position": {
+        "x": 277.8433932666465,
+        "y": 595.0842364532814
+      }
+    },
+    {
+      "name": "Begin Command",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommandStart",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "zC1lZM1AV",
+      "position": {
+        "x": 381.3587701798759,
+        "y": 838.7111463672404
+      }
+    },
+    {
+      "name": "Conforming file to container and stream order",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "74pgTlXsu",
+      "position": {
+        "x": 382.3117436193297,
+        "y": 705.9437160476708
+      }
+    },
+    {
+      "name": "Check File Extension",
+      "sourceRepo": "Community",
+      "pluginName": "checkFileExtension",
+      "version": "1.0.0",
+      "inputsDB": {
+        "extensions": "mkv"
+      },
+      "fpEnabled": true,
+      "id": "_72TLHxLc",
+      "position": {
+        "x": 315.04719603442123,
+        "y": 197.5843808868269
+      }
+    },
+    {
+      "name": "Custom Arguments",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommandCustomArguments",
+      "version": "1.0.0",
+      "inputsDB": {
+        "outputArguments": "-c:v copy -c:a copy"
+      },
+      "fpEnabled": true,
+      "id": "UBobOKyag",
+      "position": {
+        "x": 380.8610946650553,
+        "y": 913.7297253798546
+      }
+    },
+    {
+      "name": "Check Nvidia (NVENC)",
+      "sourceRepo": "Community",
+      "pluginName": "checkNodeHardwareEncoder",
+      "version": "1.0.0",
+      "inputsDB": {
+        "hardwareEncoder": "av1_nvenc"
+      },
+      "fpEnabled": true,
+      "id": "Np8IKYx6p",
+      "position": {
+        "x": 930.300999893204,
+        "y": 549.7484340725308
+      }
+    },
+    {
+      "name": "Intel QSV Pipeline",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "7C0uwPJUI",
+      "position": {
+        "x": 693.6727287438341,
+        "y": 635.4084843914435
+      }
+    },
+    {
+      "name": "Is GPU Worker?",
+      "sourceRepo": "Community",
+      "pluginName": "checkFlowVariable",
+      "version": "1.0.0",
+      "inputsDB": {
+        "variable": "{{args.workerType}}",
+        "value": "transcodegpu"
+      },
+      "fpEnabled": true,
+      "id": "BviieGXi5",
+      "position": {
+        "x": 691.2472682113482,
+        "y": 397.7857736061873
+      }
+    },
+    {
+      "name": "Fail Flow: Unknown worker type",
+      "sourceRepo": "Community",
+      "pluginName": "failFlow",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "v96H0BD4e",
+      "position": {
+        "x": 1413.4242011159818,
+        "y": 493.2873053598437
+      }
+    },
+    {
+      "name": "Fail Flow: Encoding failed",
+      "sourceRepo": "Community",
+      "pluginName": "failFlow",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "zf2We8yim",
+      "position": {
+        "x": 1159.2601638546048,
+        "y": 1108.0653713287213
+      }
+    },
+    {
+      "name": "Apply Anime Radarr naming policy",
+      "sourceRepo": "Community",
+      "pluginName": "applyRadarrOrSonarrNamingPolicy",
+      "version": "1.0.0",
+      "inputsDB": {
+        "arr": "radarr",
+        "arr_api_key": "{{{args.userVariables.global.radarr_anime_api_key}}}",
+        "arr_host": "{{{args.userVariables.global.radarr_anime_host}}}"
+      },
+      "fpEnabled": true,
+      "id": "Cab2KcFmD",
+      "position": {
+        "x": 1296,
+        "y": 1368
+      }
+    },
+    {
+      "name": "Notify Anime Radarr",
+      "sourceRepo": "Community",
+      "pluginName": "notifyRadarrOrSonarr",
+      "version": "2.0.0",
+      "inputsDB": {
+        "arr": "radarr",
+        "arr_api_key": "{{{args.userVariables.global.radarr_anime_api_key}}}",
+        "arr_host": "{{{args.userVariables.global.radarr_anime_host}}}"
+      },
+      "fpEnabled": true,
+      "id": "SqyTii4eN",
+      "position": {
+        "x": 1300,
+        "y": 1288.0653713287213
+      }
+    },
+    {
+      "name": "Apply Anime Sonarr naming policy",
+      "sourceRepo": "Community",
+      "pluginName": "applyRadarrOrSonarrNamingPolicy",
+      "version": "1.0.0",
+      "inputsDB": {
+        "arr": "sonarr",
+        "arr_api_key": "{{{args.userVariables.global.sonarr_anime_api_key}}}",
+        "arr_host": "{{{args.userVariables.global.sonarr_anime_host}}}"
+      },
+      "fpEnabled": true,
+      "id": "Vkbzh8vu3",
+      "position": {
+        "x": 1044,
+        "y": 1368
+      }
+    },
+    {
+      "name": "Apply 4KRadarr naming policy",
+      "sourceRepo": "Community",
+      "pluginName": "applyRadarrOrSonarrNamingPolicy",
+      "version": "1.0.0",
+      "inputsDB": {
+        "arr": "radarr",
+        "arr_api_key": "{{{args.userVariables.global.radarr_4k_api_key}}}",
+        "arr_host": "{{{args.userVariables.global.radarr_4k_host}}}"
+      },
+      "fpEnabled": true,
+      "id": "ueAIVYad3",
+      "position": {
+        "x": 792,
+        "y": 1368
+      }
+    },
+    {
+      "name": "Apply 4KSonarr naming policy",
+      "sourceRepo": "Community",
+      "pluginName": "applyRadarrOrSonarrNamingPolicy",
+      "version": "1.0.0",
+      "inputsDB": {
+        "arr": "sonarr",
+        "arr_api_key": "{{{args.userVariables.global.sonarr_4k_api_key}}}",
+        "arr_host": "{{{args.userVariables.global.sonarr_4k_host}}}"
+      },
+      "fpEnabled": true,
+      "id": "bJ3J8GXIp",
+      "position": {
+        "x": 552,
+        "y": 1368
+      }
+    },
+    {
+      "name": "Apply Radarr naming policy",
+      "sourceRepo": "Community",
+      "pluginName": "applyRadarrOrSonarrNamingPolicy",
+      "version": "1.0.0",
+      "inputsDB": {
+        "arr": "radarr",
+        "arr_api_key": "{{{args.userVariables.global.radarr_api_key}}}",
+        "arr_host": "{{{args.userVariables.global.radarr_host}}}"
+      },
+      "fpEnabled": true,
+      "id": "PFem4h_U8",
+      "position": {
+        "x": 300,
+        "y": 1368
+      }
+    },
+    {
+      "name": "Apply Sonarr naming policy",
+      "sourceRepo": "Community",
+      "pluginName": "applyRadarrOrSonarrNamingPolicy",
+      "version": "1.0.0",
+      "inputsDB": {
+        "arr": "sonarr",
+        "arr_api_key": "{{{args.userVariables.global.sonarr_api_key}}}",
+        "arr_host": "{{{args.userVariables.global.sonarr_host}}}"
+      },
+      "fpEnabled": true,
+      "id": "mWfwn7c1Y",
+      "position": {
+        "x": 48,
+        "y": 1368
+      }
+    },
+    {
+      "name": "Notify Anime Sonarr",
+      "sourceRepo": "Community",
+      "pluginName": "notifyRadarrOrSonarr",
+      "version": "2.0.0",
+      "inputsDB": {
+        "arr": "sonarr",
+        "arr_api_key": "{{{args.userVariables.global.sonarr_anime_api_key}}}",
+        "arr_host": "{{{args.userVariables.global.sonarr_anime_host}}}"
+      },
+      "fpEnabled": true,
+      "id": "lBTE4LE4T",
+      "position": {
+        "x": 1050,
+        "y": 1288.0653713287213
+      }
+    },
+    {
+      "name": "Notify 4K Radarr",
+      "sourceRepo": "Community",
+      "pluginName": "notifyRadarrOrSonarr",
+      "version": "2.0.0",
+      "inputsDB": {
+        "arr": "radarr",
+        "arr_api_key": "{{{args.userVariables.global.radarr_4k_api_key}}}",
+        "arr_host": "{{{args.userVariables.global.radarr_4k_host}}}"
+      },
+      "fpEnabled": true,
+      "id": "J8bCPRhWN",
+      "position": {
+        "x": 800,
+        "y": 1288.0653713287213
+      }
+    },
+    {
+      "name": "Notify 4K Sonarr",
+      "sourceRepo": "Community",
+      "pluginName": "notifyRadarrOrSonarr",
+      "version": "2.0.0",
+      "inputsDB": {
+        "arr": "sonarr",
+        "arr_host": "{{{args.userVariables.global.sonarr_4k_host}}}",
+        "arr_api_key": "{{{args.userVariables.global.sonarr_4k_api_key}}}"
+      },
+      "fpEnabled": true,
+      "id": "LuKKmvYKd",
+      "position": {
+        "x": 550,
+        "y": 1288.0653713287213
+      }
+    },
+    {
+      "name": "Notify Radarr",
+      "sourceRepo": "Community",
+      "pluginName": "notifyRadarrOrSonarr",
+      "version": "2.0.0",
+      "inputsDB": {
+        "arr": "radarr",
+        "arr_api_key": "{{{args.userVariables.global.radarr_api_key}}}",
+        "arr_host": "{{{args.userVariables.global.radarr_host}}}"
+      },
+      "fpEnabled": true,
+      "id": "pW6AtTG9Z",
+      "position": {
+        "x": 300,
+        "y": 1284
+      }
+    },
+    {
+      "name": "Notify Sonarr",
+      "sourceRepo": "Community",
+      "pluginName": "notifyRadarrOrSonarr",
+      "version": "2.0.0",
+      "inputsDB": {
+        "arr": "sonarr",
+        "arr_api_key": "{{{args.userVariables.global.sonarr_api_key}}}",
+        "arr_host": "{{{args.userVariables.global.sonarr_host}}}"
+      },
+      "fpEnabled": true,
+      "id": "0oMvKlfhV",
+      "position": {
+        "x": 50,
+        "y": 1288.0653713287213
+      }
+    },
+    {
+      "name": "Notify Sonarr (Post-Rename)",
+      "sourceRepo": "Community",
+      "pluginName": "notifyRadarrOrSonarr",
+      "version": "2.0.0",
+      "inputsDB": {
+        "arr": "sonarr",
+        "arr_api_key": "{{{args.userVariables.global.sonarr_api_key}}}",
+        "arr_host": "{{{args.userVariables.global.sonarr_host}}}"
+      },
+      "fpEnabled": true,
+      "id": "post_mWfwn7c1Y",
+      "position": {
+        "x": 48,
+        "y": 1440
+      }
+    },
+    {
+      "name": "Notify Radarr (Post-Rename)",
+      "sourceRepo": "Community",
+      "pluginName": "notifyRadarrOrSonarr",
+      "version": "2.0.0",
+      "inputsDB": {
+        "arr": "radarr",
+        "arr_api_key": "{{{args.userVariables.global.radarr_api_key}}}",
+        "arr_host": "{{{args.userVariables.global.radarr_host}}}"
+      },
+      "fpEnabled": true,
+      "id": "post_PFem4h_U8",
+      "position": {
+        "x": 300,
+        "y": 1440
+      }
+    },
+    {
+      "name": "Notify 4K Sonarr (Post-Rename)",
+      "sourceRepo": "Community",
+      "pluginName": "notifyRadarrOrSonarr",
+      "version": "2.0.0",
+      "inputsDB": {
+        "arr": "sonarr",
+        "arr_host": "{{{args.userVariables.global.sonarr_4k_host}}}",
+        "arr_api_key": "{{{args.userVariables.global.sonarr_4k_api_key}}}"
+      },
+      "fpEnabled": true,
+      "id": "post_bJ3J8GXIp",
+      "position": {
+        "x": 552,
+        "y": 1440
+      }
+    },
+    {
+      "name": "Notify 4K Radarr (Post-Rename)",
+      "sourceRepo": "Community",
+      "pluginName": "notifyRadarrOrSonarr",
+      "version": "2.0.0",
+      "inputsDB": {
+        "arr": "radarr",
+        "arr_api_key": "{{{args.userVariables.global.radarr_4k_api_key}}}",
+        "arr_host": "{{{args.userVariables.global.radarr_4k_host}}}"
+      },
+      "fpEnabled": true,
+      "id": "post_ueAIVYad3",
+      "position": {
+        "x": 792,
+        "y": 1452
+      }
+    },
+    {
+      "name": "Notify Anime Sonarr (Post-Rename)",
+      "sourceRepo": "Community",
+      "pluginName": "notifyRadarrOrSonarr",
+      "version": "2.0.0",
+      "inputsDB": {
+        "arr": "sonarr",
+        "arr_api_key": "{{{args.userVariables.global.sonarr_anime_api_key}}}",
+        "arr_host": "{{{args.userVariables.global.sonarr_anime_host}}}"
+      },
+      "fpEnabled": true,
+      "id": "post_Vkbzh8vu3",
+      "position": {
+        "x": 1044,
+        "y": 1452
+      }
+    },
+    {
+      "name": "Notify Anime Radarr (Post-Rename)",
+      "sourceRepo": "Community",
+      "pluginName": "notifyRadarrOrSonarr",
+      "version": "2.0.0",
+      "inputsDB": {
+        "arr": "radarr",
+        "arr_api_key": "{{{args.userVariables.global.radarr_anime_api_key}}}",
+        "arr_host": "{{{args.userVariables.global.radarr_anime_host}}}"
+      },
+      "fpEnabled": true,
+      "id": "post_Cab2KcFmD",
+      "position": {
+        "x": 1296,
+        "y": 1452
+      }
+    },
+    {
+      "name": "Needs Language Cleanup?",
+      "sourceRepo": "Community",
+      "pluginName": "customFunction",
+      "version": "1.0.0",
+      "inputsDB": {
+        "code": "module.exports = async (args) => {\n\n  // Both \"Needs Language Cleanup?\" nodes run this same code - paste any change\n  // into both. They act differently only because of the file they are handed:\n  //   - \"Needs Language Cleanup?\" gets the library original. It is not being\n  //     transcoded, so it is never rewritten: default flags are fixed in place\n  //     and spare tracks stay. Always output 2; output 1 is not wired.\n  //   - \"... (after DV convert)\" gets the profile 8.1 copy in the work dir. It\n  //     replaces the original either way, so it may be remuxed first.\n  //     output 1 -> remux, output 2 -> straight to Replace Original File.\n\n  // ========================= LANGUAGE CONFIG =========================\n  // A path SEGMENT starting with \"anime\" -> /Anime/, /Anime Movies/, /anime-tv/\n  const ANIME_DIR_REGEX = /(^|[/\\\\])anime[^/\\\\]*[/\\\\]/i;\n\n  // 'enm' is ISO 639-2 Middle English. Nobody means that - release groups use\n  // it to tag an alternate English track (e.g. honorifics vs non-honorifics).\n  const EN  = ['eng', 'en', 'en-us', 'en-gb', 'english', 'enm'];\n  const UK  = ['ukr', 'uk', 'uk-ua', 'ukrainian'];\n  const RU  = ['rus', 'ru', 'ru-ru', 'russian'];\n  const JA  = ['jpn', 'ja', 'jp', 'jap', 'ja-jp', 'japanese'];\n\n  const PROFILES = {\n    anime:  { audio: [...JA, ...EN, ...UK, ...RU], subtitle: [...EN, ...RU, ...UK] },\n    normal: { audio: [...EN, ...UK, ...RU], subtitle: [...EN, ...UK, ...RU] },\n  };\n\n  // Never dropped - an untagged or \"und\" track may be the only audio present.\n  const ALWAYS_KEEP = ['und', 'unknown', 'undetermined', 'mis', 'mul', 'zxx'];\n  // ===================================================================\n\n  // ===================== IS A REWRITE WORTH IT? ======================\n  // Dropping a track means rewriting the whole file: once into the work dir\n  // on the scratch SSD, then once more back into the library. The Odyssey\n  // (2026-11-16) rewrote 44.6 GB twice to shed 75 MB of French and Spanish\n  // subtitles - 0.17% of the file. So a remux is only ordered when the tracks\n  // to drop add up to MIN_DROP_BYTES, or to MIN_DROP_SHARE of the file.\n  // Below that the file is left as it is; the spare tracks cost nothing but\n  // a longer subtitle menu. (When the video is transcoded anyway, the\n  // language filter still drops everything - that path never comes here.)\n  // Only the DV copy can be remuxed at all - see mayRemux below.\n  const MIN_DROP_BYTES = 500 * 1024 * 1024;\n  const MIN_DROP_SHARE = 0.01;\n  // Assumed size of a subtitle track that carries no statistics tags.\n  const UNKNOWN_TEXT_SUB_BYTES = 200 * 1024;\n  const UNKNOWN_IMAGE_SUB_BYTES = 40 * 1024 * 1024;\n  // Default flags are a few bytes in the header: mkvpropedit rewrites them in\n  // place in about a second, where a remux copied the whole file to move one\n  // bit. Anything that goes wrong falls back to the remux for the DV copy; a\n  // library original keeps the flags it has.\n  const FIX_FLAGS_IN_PLACE = true;\n  // ===================================================================\n\n  const langOf = (s) => {\n    const l = s && s.tags ? s.tags.language : undefined;\n    return (l === undefined || l === null) ? null : String(l).toLowerCase();\n  };\n  const titleOf = (s) => String((s && s.tags && s.tags.title) || '');\n  const isKept = (profile, codecType, lang) => {\n    if (lang === null) return true;\n    if (ALWAYS_KEEP.includes(lang)) return true;\n    return PROFILES[profile][codecType].includes(lang);\n  };\n  // A \"dialogue\" subtitle carries the actual script - not signs/songs (\"S&S\"),\n  // not forced, not a commentary. The titles are often all there is to go by.\n  const NOT_DIALOGUE = /sign|song|karaoke|\\bS ?[&+/] ?S\\b|(?<!non[- ]?|not |un)forced|comment|надпис|песн|форсир|напис|пісн|форсов|комм?ент/i;\n  const isDialogueSub = (s) => !(s.disposition && Number(s.disposition.forced) === 1)\n    && !NOT_DIALOGUE.test(titleOf(s));\n  // Commentary, audio description, an isolated score: not the film's own sound.\n  const isExtraAudio = (s) => {\n    const d = (s && s.disposition) || {};\n    return [d.comment, d.visual_impaired, d.descriptions].some((v) => Number(v) === 1)\n      || /comment|descri|isolated|комм?ент|тифло/i.test(titleOf(s))\n      || /\\b(AD|DVS)\\b/.test(titleOf(s));\n  };\n  const isDefault = (s) => !!(s.disposition && Number(s.disposition.default) === 1);\n  const TEXT_SUB_CODECS = ['ass', 'ssa', 'subrip', 'srt', 'text', 'webvtt', 'mov_text'];\n  const isText = (s) => TEXT_SUB_CODECS.includes(String(s.codec_name || '').toLowerCase());\n\n  const remux = () => ({ outputFileObj: args.inputFileObj, outputNumber: 1, variables: args.variables });\n  const leave = () => ({ outputFileObj: args.inputFileObj, outputNumber: 2, variables: args.variables });\n\n  const path = String(\n    (args.originalLibraryFile && args.originalLibraryFile._id) || args.inputFileObj._id,\n  );\n  const profile = ANIME_DIR_REGEX.test(path) ? 'anime' : 'normal';\n  // The DV copy holds the same audio and subtitle tracks as the original (the\n  // converter compares the counts), so the original's probe data can stand in\n  // if the copy arrives without its own.\n  const hasProbe = (f) => (((f && f.ffProbeData) || {}).streams || []).length > 0;\n  const ownProbe = hasProbe(args.inputFileObj);\n  const probe = (ownProbe ? args.inputFileObj : (args.originalLibraryFile || {})).ffProbeData || {};\n  const streams = probe.streams || [];\n  const format = probe.format || {};\n\n  // Still at its library path = not being transcoded = never rewritten. The\n  // remux is built from the file's own probe data, so it needs that too.\n  const isLibraryOriginal = String(args.inputFileObj._id) === path;\n  const mayRemux = !isLibraryOriginal && ownProbe;\n  const noRemux = isLibraryOriginal\n    ? 'the file is not being transcoded, so it is not rewritten'\n    : 'the converted copy has no stream info of its own, so it is not remuxed';\n\n  if (streams.length === 0) {\n    args.jobLog(`[${profile}] no stream info for this file - languages and default flags not checked.`);\n    return leave();\n  }\n\n  let unwanted = streams.filter((s) => (s.codec_type === 'audio' || s.codec_type === 'subtitle')\n    && !isKept(profile, s.codec_type, langOf(s)));\n\n  // Mirror the filter's two safety nets. Without this, a file the filter\n  // would leave exactly as it is gets remuxed on every pass - Steins;Gate's\n  // English dialogue sub is tagged jpn, so it was dropped and then restored\n  // as \"looks mistagged\" every time.\n  const isMainAudio = (s) => langOf(s) !== null && PROFILES[profile].audio.includes(langOf(s))\n    && !isExtraAudio(s);\n  if (!streams.some((s) => s.codec_type === 'audio' && isMainAudio(s))) {\n    unwanted = unwanted.filter((s) => s.codec_type !== 'audio');\n  }\n  if (profile === 'anime') {\n    const keptSubs = streams.filter((s) => s.codec_type === 'subtitle' && !unwanted.includes(s));\n    if (!keptSubs.some(isDialogueSub)) {\n      const bytesOf = (s) => Number((s.tags && s.tags.NUMBER_OF_BYTES) || 0);\n      const restored = unwanted\n        .filter((s) => s.codec_type === 'subtitle' && isDialogueSub(s))\n        .filter((s) => !/japan|jpn|日本/i.test(titleOf(s)))\n        .sort((a, b) => (isText(b) - isText(a))\n          || (/full|dialog/i.test(titleOf(b)) - /full|dialog/i.test(titleOf(a)))\n          || (bytesOf(b) - bytesOf(a)))[0];\n      if (restored) {\n        unwanted = unwanted.filter((s) => s !== restored);\n      }\n    }\n  }\n\n  // ------------------- tracks to drop: worth a rewrite? -------------------\n  if (unwanted.length > 0) {\n    const num = (v) => {\n      const n = Number(v);\n      return (v !== undefined && v !== null && v !== '' && Number.isFinite(n)) ? n : null;\n    };\n    // mkvmerge writes the statistics tags as NUMBER_OF_BYTES / BPS, or with a\n    // language suffix (BPS-eng) in older remuxes.\n    const statTag = (s, name) => {\n      const tags = (s && s.tags) || {};\n      const key = name in tags ? name\n        : Object.keys(tags).find((k) => k.toUpperCase().startsWith(`${name}-`) && /^[a-z]{2,3}$/i.test(k.slice(name.length + 1)));\n      return key ? num(tags[key]) : null;\n    };\n    const duration = num(format.duration);\n    const sizeOf = (s) => {\n      const tagged = statTag(s, 'NUMBER_OF_BYTES');\n      if (tagged !== null) return tagged;\n      const bps = num(s.bit_rate) ?? statTag(s, 'BPS');\n      if (bps !== null && duration) return (bps * duration) / 8;\n      if (s.codec_type === 'subtitle') return isText(s) ? UNKNOWN_TEXT_SUB_BYTES : UNKNOWN_IMAGE_SUB_BYTES;\n      return null; // audio of unknown size - could be gigabytes\n    };\n    const fileMiB = num(args.inputFileObj.file_size);\n    const fileBytes = num(format.size) ?? (fileMiB !== null ? fileMiB * 1024 * 1024 : null);\n\n    const sizes = unwanted.map(sizeOf);\n    const dropBytes = sizes.reduce((a, b) => a + (b || 0), 0);\n    const mb = (b) => `${(b / 1048576).toFixed(b < 10 * 1048576 ? 1 : 0)} MB`;\n    const share = fileBytes ? `${((dropBytes / fileBytes) * 100).toFixed(2)}% of the file` : 'file size unknown';\n    const list = unwanted.map((s) => `${s.codec_type}:${langOf(s)}`).join(', ');\n\n    let why = null;\n    if (sizes.some((b) => b === null)) {\n      why = 'an audio track of unknown size is among them';\n    } else if (unwanted.some((s) => s.codec_type === 'audio' && isDefault(s))) {\n      // Leaving it in would leave a language nobody here speaks as the default.\n      why = 'one of them is the default audio track';\n    } else if (!fileBytes) {\n      why = 'the file size is unknown';\n    } else if (dropBytes >= MIN_DROP_BYTES || dropBytes >= fileBytes * MIN_DROP_SHARE) {\n      why = `${mb(dropBytes)}, ${share}`;\n    }\n    if (why && mayRemux) {\n      args.jobLog(`[${profile}] cleanup needed - ${unwanted.length} stream(s) to drop: ${list} (${why})`);\n      return remux();\n    }\n    args.jobLog(mayRemux\n      ? `[${profile}] ${unwanted.length} stream(s) could be dropped (${list}) but they are only ${mb(dropBytes)}, ${share}`\n        + ` - not worth rewriting ${(fileBytes / 1073741824).toFixed(1)} GB twice. Leaving them in.`\n      : `[${profile}] ${unwanted.length} spare stream(s) stay in (${list}; ${why || `${mb(dropBytes)}, ${share}`})`\n        + ` - ${noRemux}.`);\n  }\n\n  // Mirrors the default-flag choices in \"Language Filter + Default Tracks\",\n  // so a file is only left alone when the filter would not change its flags.\n  // The picks are made among the tracks the filter would keep; a spare track\n  // left in above is never the default.\n  const wanted = new Map(); // stream -> should it carry the default flag\n  const notes = [];\n\n  // A spare subtitle left in must not stay the default one - the filter would\n  // have dropped it, and a player would otherwise switch it on by itself.\n  const spareDefaultSubs = unwanted.filter((s) => s.codec_type === 'subtitle' && isDefault(s));\n  if (spareDefaultSubs.length > 0) {\n    spareDefaultSubs.forEach((s) => wanted.set(s, false));\n    notes.push(`${spareDefaultSubs.length} spare subtitle(s) left in carried the default flag`);\n  }\n\n  if (profile === 'anime') {\n    const onlyDefault = (list, pick) => isDefault(pick) && list.every((s) => s === pick || !isDefault(s));\n    const kept = streams.filter((s) => !unwanted.includes(s));\n\n    const audio = streams.filter((s) => s.codec_type === 'audio');\n    const jpnTrack = kept.find((s) => s.codec_type === 'audio' && JA.includes(langOf(s)) && !isExtraAudio(s));\n    if (jpnTrack && !onlyDefault(audio, jpnTrack)) {\n      audio.forEach((s) => wanted.set(s, s === jpnTrack));\n      notes.push('Japanese audio is not the only default audio');\n    }\n\n    const subs = streams.filter((s) => s.codec_type === 'subtitle');\n    const keptSubs = kept.filter((s) => s.codec_type === 'subtitle');\n    const subTrack = keptSubs.find((s) => EN.includes(langOf(s)) && isDialogueSub(s))\n      || keptSubs.find(isDialogueSub)\n      || keptSubs.find((s) => EN.includes(langOf(s)))\n      || keptSubs[0];\n    if (subTrack && !onlyDefault(subs, subTrack)) {\n      subs.forEach((s) => wanted.set(s, s === subTrack));\n      notes.push(`subtitle #${subTrack.index} \"${titleOf(subTrack)}\" is not the only default subtitle`);\n    }\n  }\n\n  if (wanted.size > 0) {\n    const what = notes.join('; ');\n    if (FIX_FLAGS_IN_PLACE) {\n      try {\n        const { execFile } = require('child_process');\n        const file = String(args.inputFileObj._id);\n        if (!/\\.mkv$/i.test(file)) throw new Error('not an MKV');\n        // mkvmerge and mkvpropedit report their errors on stdout; both exit 1\n        // when they finished with warnings.\n        const run = (cmd, argv, timeout) => new Promise((resolve, reject) => {\n          execFile(cmd, argv, { timeout, maxBuffer: 32 * 1024 * 1024 }, (err, stdout, stderr) => {\n            if (!err || err.code === 1) { resolve(String(stdout)); return; }\n            const said = String(stderr || stdout || '').trim().split('\\n').pop();\n            reject(new Error(`${cmd}: ${err.killed ? 'timed out' : (said || err.message)}`.slice(0, 160)));\n          });\n        });\n        // The Nth audio stream ffprobe lists is the Nth audio track mkvmerge\n        // lists - checked here, not assumed: the counts and the languages\n        // must agree before anything is written. Tracks are addressed by\n        // track number; UIDs are 64-bit and do not survive JSON.parse.\n        const MKV_TYPE = { audio: 'audio', subtitle: 'subtitles' };\n        const pairUp = async () => {\n          const info = JSON.parse(await run('mkvmerge', ['-J', file], 120000));\n          const tracks = (info && info.tracks) || [];\n          const pairs = [];\n          Object.keys(MKV_TYPE).forEach((type) => {\n            const ff = streams.filter((s) => s.codec_type === type);\n            const mk = tracks.filter((t) => t.type === MKV_TYPE[type]);\n            if (ff.length !== mk.length) {\n              throw new Error(`${type} track count differs (ffprobe ${ff.length}, mkvmerge ${mk.length})`);\n            }\n            ff.forEach((s, i) => {\n              if (!wanted.has(s)) return;\n              const props = mk[i].properties || {};\n              const a = langOf(s);\n              const b = props.language ? String(props.language).toLowerCase() : null;\n              if (a && b && a.length === 3 && b.length === 3 && a !== b) {\n                throw new Error(`${type} track ${i + 1} is ${a} to ffprobe but ${b} to mkvmerge`);\n              }\n              if (!Number.isInteger(props.number)) throw new Error(`${type} track ${i + 1} has no track number`);\n              pairs.push({ number: props.number, now: props.default_track === true, want: wanted.get(s) });\n            });\n          });\n          return pairs;\n        };\n        const edits = [];\n        (await pairUp()).filter((p) => p.now !== p.want).forEach((p) => {\n          edits.push('--edit', `track:@${p.number}`, '--set', `flag-default=${p.want ? 1 : 0}`);\n        });\n        if (edits.length === 0) throw new Error('mkvmerge reads the flags as already correct, ffprobe does not');\n        await run('mkvpropedit', [file, ...edits], 300000);\n        const stillWrong = (await pairUp()).filter((p) => p.now !== p.want).length;\n        if (stillWrong > 0) throw new Error(`${stillWrong} flag(s) still wrong after mkvpropedit`);\n        args.jobLog(`[${profile}] ${what} - fixed in place with mkvpropedit (${edits.length / 4} track flag(s) changed), no remux.`);\n        return leave();\n      } catch (err) {\n        args.jobLog(`[${profile}] could not fix the default flags in place (${String(err.message).slice(0, 160)})`\n          + `${mayRemux ? ' - remuxing instead' : ''}.`);\n      }\n    }\n    if (!mayRemux) {\n      args.jobLog(`[${profile}] ${what} - left as it is: ${noRemux}.`);\n      return leave();\n    }\n    args.jobLog(`[${profile}] ${what} - remuxing to fix flags.`);\n    return remux();\n  }\n\n  // Audio flags are only ever moved for anime, to the Japanese track - so when\n  // a spare track is the default audio, say that rather than \"already correct\".\n  const spareDefaultAudio = unwanted.find((s) => s.codec_type === 'audio' && isDefault(s));\n  if (spareDefaultAudio) {\n    args.jobLog(`[${profile}] subtitle default flags already correct; the default audio (${langOf(spareDefaultAudio)})`\n      + ' is one of the spare tracks and stays the default.');\n    return leave();\n  }\n  args.jobLog(unwanted.length > 0\n    ? `[${profile}] default flags already correct - nothing to do.`\n    : `[${profile}] languages and default flags already correct - nothing to do.`);\n  return leave();\n};\n"
+      },
+      "fpEnabled": true,
+      "id": "needsLangFix",
+      "position": {
+        "x": 215,
+        "y": 240
+      }
+    },
+    {
+      "name": "Begin Command (CPU retry)",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommandStart",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "beginCmdCpu",
+      "position": {
+        "x": 1135.8,
+        "y": 700
+      }
+    },
+    {
+      "name": "Language Filter + Default Tracks",
+      "sourceRepo": "Community",
+      "pluginName": "customFunction",
+      "version": "1.0.0",
+      "inputsDB": {
+        "code": "module.exports = async (args) => {\n\n  // ========================= LANGUAGE CONFIG =========================\n  // A path SEGMENT starting with \"anime\" -> /Anime/, /Anime Movies/, /anime-tv/\n  const ANIME_DIR_REGEX = /(^|[/\\\\])anime[^/\\\\]*[/\\\\]/i;\n\n  // 'enm' is ISO 639-2 Middle English. Nobody means that - release groups use\n  // it to tag an alternate English track (e.g. honorifics vs non-honorifics).\n  const EN  = ['eng', 'en', 'en-us', 'en-gb', 'english', 'enm'];\n  const UK  = ['ukr', 'uk', 'uk-ua', 'ukrainian'];\n  const RU  = ['rus', 'ru', 'ru-ru', 'russian'];\n  const JA  = ['jpn', 'ja', 'jp', 'jap', 'ja-jp', 'japanese'];\n\n  const PROFILES = {\n    anime:  { audio: [...JA, ...EN, ...UK, ...RU], subtitle: [...EN, ...RU, ...UK] },\n    normal: { audio: [...EN, ...UK, ...RU], subtitle: [...EN, ...UK, ...RU] },\n  };\n\n  // Never dropped - an untagged or \"und\" track may be the only audio present.\n  const ALWAYS_KEEP = ['und', 'unknown', 'undetermined', 'mis', 'mul', 'zxx'];\n  // ===================================================================\n\n  const langOf = (s) => {\n    const l = s && s.tags ? s.tags.language : undefined;\n    return (l === undefined || l === null) ? null : String(l).toLowerCase();\n  };\n  const titleOf = (s) => String((s && s.tags && s.tags.title) || '');\n  const isKept = (profile, codecType, lang) => {\n    if (lang === null) return true;\n    if (ALWAYS_KEEP.includes(lang)) return true;\n    return PROFILES[profile][codecType].includes(lang);\n  };\n  // A \"dialogue\" subtitle carries the actual script - not signs/songs (\"S&S\"),\n  // not forced, not a commentary. The titles are often all there is to go by.\n  const NOT_DIALOGUE = /sign|song|karaoke|\\bS ?[&+/] ?S\\b|(?<!non[- ]?|not |un)forced|comment|надпис|песн|форсир|напис|пісн|форсов|комм?ент/i;\n  const isDialogueSub = (s) => !(s.disposition && Number(s.disposition.forced) === 1)\n    && !NOT_DIALOGUE.test(titleOf(s));\n  // Commentary, audio description, an isolated score: not the film's own sound.\n  const isExtraAudio = (s) => {\n    const d = (s && s.disposition) || {};\n    return [d.comment, d.visual_impaired, d.descriptions].some((v) => Number(v) === 1)\n      || /comment|descri|isolated|комм?ент|тифло/i.test(titleOf(s))\n      || /\\b(AD|DVS)\\b/.test(titleOf(s));\n  };\n\n  const SET_ANIME_DEFAULT_FLAGS = true;\n  // If pruning would leave an anime file with no full dialogue subtitles, put the\n  // best dropped candidate back. Release groups mistag these constantly.\n  const GUARANTEE_ANIME_DIALOGUE_SUB = true;\n\n  const TEXT_SUB_CODECS = ['ass', 'ssa', 'subrip', 'srt', 'text', 'webvtt', 'mov_text'];\n\n  const ff = args.variables.ffmpegCommand;\n  const path = String(\n    (args.originalLibraryFile && args.originalLibraryFile._id) || args.inputFileObj._id,\n  );\n  const profile = ANIME_DIR_REGEX.test(path) ? 'anime' : 'normal';\n  args.jobLog(`Language filter: \"${profile}\" profile - ${path}`);\n\n  // ---------------- mov_text -> SRT (MKV can't hold mov_text) ----------------\n  // Set Container's force-conform drops every mov_text stream for an MKV\n  // output. That cost Harry Potter 4K (an .m4v, 2026-11-08) both of its\n  // subtitle tracks. Every mov_text stream is converted to SRT instead, and\n  // the ones the language rules keep are put back. The codec arg goes on the\n  // dropped ones too, so one the anime restore below brings back is converted\n  // rather than copied (copying mov_text into MKV fails).\n  if (String(ff.container || '').toLowerCase() === 'mkv') {\n    ff.streams.forEach((s) => {\n      if (s.codec_type !== 'subtitle' || String(s.codec_name || '').toLowerCase() !== 'mov_text') return;\n      s.outputArgs.push('-c:{outputIndex}', 'srt');\n      if (s.removed && isKept(profile, 'subtitle', langOf(s))) {\n        s.removed = false;\n        args.jobLog(`  subtitle #${s.index} (${langOf(s)}) \"${titleOf(s)}\" is mov_text - converting to SRT`);\n      }\n    });\n  }\n\n  // -------------------------- cover art --------------------------\n  // ffmpeg writes an embedded cover back as a second video track, not as the\n  // attachment it was, so it is left out of a file that is rewritten.\n  ff.streams.forEach((s) => {\n    if (s.removed || !(s.disposition && Number(s.disposition.attached_pic) === 1)) return;\n    s.removed = true;\n    args.jobLog(`  drop cover art #${s.index} (${s.codec_name})`);\n  });\n\n  // --------------------- outdated statistics ---------------------\n  // mkvmerge's statistics tags (BPS, NUMBER_OF_BYTES...) describe the source\n  // video, but ffmpeg copies them onto the encode, where the bitrate gate and the\n  // arrs would believe them. Cleared on a re-encoded video; copied tracks keep\n  // theirs, which still hold. The plain DURATION tag is written new by ffmpeg.\n  const STATS_TAG = /^((BPS|NUMBER_OF_FRAMES|NUMBER_OF_BYTES|_STATISTICS_\\w+)(-[a-z]{2,3})?|DURATION-[a-z]{2,3})$/i;\n  ff.streams.filter((s) => s.codec_type === 'video' && !s.removed).forEach((s) => {\n    const at = s.outputArgs.indexOf('-c:{outputIndex}');\n    if (at === -1 || s.outputArgs[at + 1] === 'copy') return;\n    Object.keys(s.tags || {}).filter((k) => STATS_TAG.test(k))\n      .forEach((k) => s.outputArgs.push('-metadata:s:{outputIndex}', `${k}=`));\n  });\n\n  // ---------------------------- prune ----------------------------\n  ff.streams.forEach((s) => {\n    if (s.codec_type !== 'audio' && s.codec_type !== 'subtitle') return;\n    if (isKept(profile, s.codec_type, langOf(s))) return;\n    s.removed = true;\n    args.jobLog(`  drop ${s.codec_type} #${s.index} (${langOf(s)}) \"${titleOf(s)}\"`);\n  });\n\n  // Safety net: never leave a file without its own sound. A commentary or a\n  // track without a language does not count as wanted audio: a Korean film with\n  // an English commentary lost its Korean track that way.\n  const allAudio = ff.streams.filter((s) => s.codec_type === 'audio');\n  const isMainAudio = (s) => langOf(s) !== null && PROFILES[profile].audio.includes(langOf(s))\n    && !isExtraAudio(s);\n  if (allAudio.some((s) => s.removed) && !allAudio.some((s) => !s.removed && isMainAudio(s))) {\n    args.jobLog(allAudio.every((s) => s.removed)\n      ? '  WARNING: that would remove every audio stream - restoring all audio.'\n      : '  WARNING: that would leave only commentary or audio without a language - restoring all audio.');\n    allAudio.forEach((s) => { s.removed = false; });\n  }\n  // Read by \"Commentary Tracks Last\", after Reorder Streams.\n  allAudio.forEach((s) => { s.extraAudio = isExtraAudio(s); });\n\n  // ------- guarantee a readable dialogue subtitle on anime -------\n  if (profile === 'anime' && GUARANTEE_ANIME_DIALOGUE_SUB) {\n    const kept = ff.streams.filter((s) => !s.removed && s.codec_type === 'subtitle');\n    if (!kept.some(isDialogueSub)) {\n      const bytesOf = (s) => Number((s.tags && s.tags.NUMBER_OF_BYTES) || 0);\n      const isText = (s) => TEXT_SUB_CODECS.includes(String(s.codec_name || '').toLowerCase());\n      const candidates = ff.streams\n        .filter((s) => s.removed && s.codec_type === 'subtitle' && isDialogueSub(s))\n        // a track advertising itself as Japanese really is Japanese - not a fallback\n        .filter((s) => !/japan|jpn|\\u65e5\\u672c/i.test(titleOf(s)))\n        .sort((a, b) => (isText(b) - isText(a))\n          || (/full|dialog/i.test(titleOf(b)) - /full|dialog/i.test(titleOf(a)))\n          || (bytesOf(b) - bytesOf(a)));\n\n      if (candidates.length > 0) {\n        const pick = candidates[0];\n        pick.removed = false;\n        args.jobLog('  NOTE: no full dialogue subtitle survived the language filter.');\n        args.jobLog(`  Restoring #${pick.index} (${langOf(pick)}) \"${titleOf(pick)}\" - looks mistagged.`);\n      } else {\n        args.jobLog('  WARNING: no dialogue subtitle available in this file at all.');\n      }\n    }\n  }\n\n  if (profile !== 'anime' || !SET_ANIME_DEFAULT_FLAGS) {\n    // Keep every subtitle's default flag exactly as the source has it. Given no\n    // -disposition at all, ffmpeg flags the first subtitle default whenever a file\n    // has 2+ and none is - Mentalist S03E24 came out with English subs switched on.\n    // Any -disposition turns that guessing off for every stream type, so audio's\n    // rule is spelled out here: if no kept audio track is default, the main one\n    // (EN > UK > RU > anything else, then most channels) becomes default. A\n    // commentary is picked only when there is nothing else.\n    const isDefault = (s) => !!(s.disposition && Number(s.disposition.default) === 1);\n    const subs = ff.streams.filter((s) => !s.removed && s.codec_type === 'subtitle');\n    subs.forEach((s) => {\n      s.outputArgs.push('-disposition:s:{outputTypeIndex}', isDefault(s) ? '+default' : '-default');\n    });\n    if (subs.length > 0) {\n      args.jobLog(`  subtitle default flags kept as in the source (${subs.filter(isDefault).length} of ${subs.length} default)`);\n    }\n\n    const audio = ff.streams.filter((s) => !s.removed && s.codec_type === 'audio');\n    if (audio.length > 0 && !audio.some(isDefault)) {\n      const rank = (s) => {\n        const i = [EN, UK, RU].findIndex((list) => list.includes(langOf(s)));\n        return i === -1 ? 3 : i;\n      };\n      const main = audio.slice().sort((a, b) => (isExtraAudio(a) - isExtraAudio(b))\n        || (rank(a) - rank(b))\n        || (Number(b.channels || 0) - Number(a.channels || 0)))[0];\n      main.outputArgs.push('-disposition:a:{outputTypeIndex}', '+default');\n      args.jobLog(`  no kept audio track is default - audio #${main.index} (${langOf(main)}) -> default`);\n    }\n    return { outputFileObj: args.inputFileObj, outputNumber: 1, variables: args.variables };\n  }\n\n  // ------------------- default flags (anime only) -------------------\n  // \"+default\" / \"-default\" modify only that one bit. Using the absolute forms\n  // (\"default\" / \"0\") resets the whole disposition and silently wipes \"forced\".\n  const audio = ff.streams.filter((s) => !s.removed && s.codec_type === 'audio');\n  const jpnTrack = audio.find((s) => JA.includes(langOf(s)) && !isExtraAudio(s));\n  if (!jpnTrack) {\n    args.jobLog('  no Japanese audio present - leaving audio flags alone.');\n  } else {\n    audio.forEach((s) => {\n      s.outputArgs.push('-disposition:a:{outputTypeIndex}', s === jpnTrack ? '+default' : '-default');\n    });\n    ff.shouldProcess = true;\n    args.jobLog(`  Japanese audio #${jpnTrack.index} -> default`);\n  }\n\n  const subs = ff.streams.filter((s) => !s.removed && s.codec_type === 'subtitle');\n  const subTrack = subs.find((s) => EN.includes(langOf(s)) && isDialogueSub(s))\n    || subs.find(isDialogueSub)\n    || subs.find((s) => EN.includes(langOf(s)))\n    || subs[0];\n  if (subTrack) {\n    subs.forEach((s) => {\n      s.outputArgs.push('-disposition:s:{outputTypeIndex}', s === subTrack ? '+default' : '-default');\n    });\n    ff.shouldProcess = true;\n    args.jobLog(`  subtitle #${subTrack.index} \"${titleOf(subTrack)}\" -> default`);\n  }\n\n  return { outputFileObj: args.inputFileObj, outputNumber: 1, variables: args.variables };\n};\n"
+      },
+      "fpEnabled": true,
+      "id": "langFilter",
+      "position": {
+        "x": 932.5,
+        "y": 963
+      }
+    },
+    {
+      "name": "Bitrate + DV + HDR10+ Gate",
+      "sourceRepo": "Community",
+      "pluginName": "customFunction",
+      "version": "1.0.0",
+      "inputsDB": {
+        "code": "module.exports = async (args) => {\n  // =========================== BITRATE GATE ===========================\n  // Skip AV1 entirely when the source is already efficient enough that a\n  // transcode can't beat it without visible loss. Confirmed twice already:\n  //   - Punisher (1080p h264, 6.9 Mbps)   -> AV1 needed 12-15 Mbps for\n  //     comparable SSIMULACRA2 (~88), never beat the source.\n  //   - Fallout  (2160p HEVC, 13.9 Mbps)  -> AV1 output came out LARGER;\n  //     Compare File Size caught it, but only after ~67 min of GPU time.\n  // This gate stops that waste before it starts. compareFileSize stays in\n  // the flow regardless, as a safety net for anything the gate misses.\n  //\n  // THRESHOLDS BELOW SOURCE VIDEO BITRATE (kbps) -> SKIP AV1, KEEP THE VIDEO:\n  const THRESHOLDS = {\n    anime:  { p1080: 4000,  p4k: 10000 },  // p1080 reasoned from Chainsaw Man\n                                            // (20500 kbps, clearly worth it) -\n                                            // p4k is UNCALIBRATED, extrapolated\n    movie:  { p1080: 18000, p4k: 25000 },  // both UNCALIBRATED - reasoned from\n                                            // Punisher/Fallout margins, not a\n                                            // measured knee. Revisit once a\n                                            // high-bitrate remux is calibrated.\n    tv:     { p1080: 12000, p4k: 25000 },  // 18000 skipped nearly every TV\n                                            // episode. 12000: Mad Men/Punisher\n                                            // cleared 10000 (v15) and then lost\n                                            // to the size guard anyway.\n  };\n  const ANIME_DIR_REGEX = /(^|[/\\\\])anime[^/\\\\]*[/\\\\]/i;\n  // TV = a \"Season NN\" folder or an SxxEyy tag anywhere in the path (Sonarr\n  // naming). Not anime and not TV -> movie.\n  const TV_REGEX = /(^|[/\\\\])season[ ._-]?\\d+[/\\\\]|(^|[^a-z0-9])s\\d{1,4}[ ._-]?e\\d{1,4}(?!\\d)/i;\n  // ======================================================================\n\n  const path = String(\n    (args.originalLibraryFile && args.originalLibraryFile._id) || args.inputFileObj._id,\n  );\n  const profile = ANIME_DIR_REGEX.test(path) ? 'anime' : (TV_REGEX.test(path) ? 'tv' : 'movie');\n\n  const streams = (args.inputFileObj.ffProbeData && args.inputFileObj.ffProbeData.streams) || [];\n  const format = (args.inputFileObj.ffProbeData && args.inputFileObj.ffProbeData.format) || {};\n  // First real video stream. Embedded cover art is listed as video as well\n  // (attached_pic); when it came first, its height picked the threshold.\n  const video = streams.find((s) => s.codec_type === 'video'\n    && !(s.disposition && Number(s.disposition.attached_pic) === 1));\n\n  // stash the source codec so the post-Execute scorer can tell whether the\n  // video was actually re-encoded or just stream-copied. MUST come after\n  // `video` is declared - putting it earlier throws a temporal dead zone\n  // ReferenceError and kills the flow at step 3.\n  // `args.variables.user` is not always populated by Tdarr - guard before\n  // assigning, or this throws TypeError and kills the flow.\n  if (!args.variables.user) { args.variables.user = {}; }\n  args.variables.user.origVideoCodec = String((video && video.codec_name) || '');\n\n  // ======================= DOLBY VISION GATE =======================\n  // Checked FIRST - overrides the bitrate decision entirely. av1_qsv cannot\n  // preserve DV metadata (RPU/EL) under any setting, confirmed against Dune\n  // Part Two (2024) remux: DV Profile 7, dual-layer, dv_profile=7 present in\n  // side_data_list as \"DOVI configuration record\".\n  const hasDolbyVision = streams.some((s) => (s.side_data_list || [])\n    .some((sd) => String(sd.side_data_type || '').includes('DOVI')\n      || sd.dv_profile !== undefined));\n\n  // HDR10+ dynamic metadata (SMPTE ST 2094-40) - same category of problem as\n  // DV: per-scene tone-mapping data that av1_qsv has no support for writing.\n  // Confirmed via ffmpeg source (AV_PKT_DATA_DYNAMIC_HDR_PLUS) and real\n  // ffprobe output: side_data_type reads \"HDR Dynamic Metadata SMPTE2094-40\n  // (HDR10+)\". Matching on a substring, not the exact string, since wording\n  // has shifted slightly across ffmpeg versions.\n  // That string is what ffprobe prints per FRAME. For HEVC it is not in the\n  // per-stream list Tdarr stores, so this line alone misses HDR10+ files;\n  // hdr10PlusInFrames() below looks at the frames themselves.\n  const hasHdr10Plus = streams.some((s) => (s.side_data_list || [])\n    .some((sd) => /2094-?40|HDR10\\+/i.test(String(sd.side_data_type || ''))));\n\n  if (hasHdr10Plus && !hasDolbyVision) {\n    args.jobLog('Bitrate gate: HDR10+ dynamic metadata detected - skipping AV1 (no HDR10+ passthrough), keeping the original video.');\n    return { outputFileObj: args.inputFileObj, outputNumber: 2, variables: args.variables };\n  }\n\n  if (hasDolbyVision) {\n    args.jobLog('Bitrate gate: Dolby Vision detected - skipping AV1 (no DV passthrough), keeping the original video.');\n    return { outputFileObj: args.inputFileObj, outputNumber: 2, variables: args.variables };\n  }\n  // ===================================================================\n\n  // ======================== INTERLACED GATE ========================\n  // AV1 has no interlaced mode and nothing in this flow deinterlaces, so both\n  // fields would be baked into every frame as combing that no player can undo.\n  if (/^(tt|bb|tb|bt)$/i.test(String((video && video.field_order) || ''))) {\n    args.jobLog(`Bitrate gate: interlaced video (field order ${video.field_order}) - skipping AV1, keeping the original video.`);\n    return { outputFileObj: args.inputFileObj, outputNumber: 2, variables: args.variables };\n  }\n  // =================================================================\n\n  const numOrNull = (v) => {\n    const n = Number(v);\n    return (v !== undefined && v !== null && !Number.isNaN(n)) ? n : null;\n  };\n  // mkvmerge writes the statistics tag as BPS, or as BPS-eng (BPS-<lang>) in\n  // older remuxes. Missing it on True Detective's 2019 remuxes meant every\n  // stream counted as unknown, so the audio was read as video (26.8 Mbps for\n  // 23.9 Mbps of video) - enough to push a file just under a threshold over it.\n  const tagBps = (s) => {\n    const tags = (s && s.tags) || {};\n    const key = 'BPS' in tags ? 'BPS' : Object.keys(tags).find((k) => /^BPS-[a-z]{2,3}$/i.test(k));\n    return key ? numOrNull(tags[key]) : null;\n  };\n  // A re-encode by ffmpeg carries those tags over from the old video, so a file\n  // that was shrunk before can still name the bitrate it used to have. No stream\n  // holds more than the whole file (5% for rounding) - such a figure is ignored.\n  const containerBps = numOrNull(format.bit_rate);\n  const plausible = (bps) => (containerBps > 0 && bps > containerBps * 1.05 ? null : bps);\n  const streamBitrate = (s) => plausible(numOrNull(s && s.bit_rate)) ?? plausible(tagBps(s));\n\n  // Prefer the stream's own reported bitrate. Many remuxes don't carry one\n  // (ffprobe reports \"N/A\") - fall back to container bitrate minus the other\n  // streams' bitrates, which is what we did by hand for the Punisher file.\n  let videoKbps = null;\n  const directBps = streamBitrate(video);\n  if (directBps !== null) {\n    videoKbps = directBps / 1000;\n  } else if (containerBps !== null) {\n    const othersBps = streams.filter((s) => s !== video)\n      .map(streamBitrate).filter((v) => v !== null)\n      .reduce((a, b) => a + b, 0);\n    videoKbps = Math.max(containerBps - othersBps, 0) / 1000;\n  }\n\n  const height = (video && video.height) || 0;\n  const tier = height >= 1440 ? 'p4k' : 'p1080';\n  const threshold = THRESHOLDS[profile][tier];\n\n  // ------------------------ HDR10+, in the frames ------------------------\n  // Runs only when a PQ file is about to be transcoded: HDR10+ exists only on\n  // top of PQ, and a file that skips AV1 anyway keeps its metadata. ffmpeg's\n  // showinfo filter names every piece of side data a decoded frame carries.\n  const HDR10P_POINTS = [0, 0.35, 0.7];  // share of the runtime; the start needs no seek\n  const HDR10P_FRAMES = 8;               // frames looked at per point\n  const isPq = String((video && video.color_transfer) || '').toLowerCase() === 'smpte2084';\n  const hdr10PlusInFrames = async () => {\n    const { execFile } = require('child_process');\n    const duration = numOrNull(format.duration) || 0;\n    let looked = 0;\n    let why = 'no frames decoded';\n    for (let i = 0; i < HDR10P_POINTS.length; i += 1) {\n      const t = duration * HDR10P_POINTS[i];\n      if (i > 0 && t <= 0) break; // runtime unknown - the start is all there is\n      // Land on a keyframe rather than decode up to the exact time: x265's\n      // --dhdr10-opt writes the metadata only there and where it changes.\n      const seek = t > 0 ? ['-noaccurate_seek', '-ss', t.toFixed(3)] : [];\n      const text = await new Promise((resolve) => {\n        execFile('tdarr-ffmpeg', ['-hide_banner', '-nostdin', '-nostats', '-v', 'info', ...seek,\n          '-i', String(args.inputFileObj._id), '-map', '0:V:0', '-frames:v', String(HDR10P_FRAMES),\n          '-vf', 'showinfo', '-f', 'null', '-'],\n        { timeout: 120000, maxBuffer: 16 * 1024 * 1024 }, (err, stdout, stderr) => {\n          if (err) why = err.killed ? 'timed out' : (String(stderr || '').trim().split('\\n').pop() || err.message);\n          resolve(String(stderr || ''));\n        });\n      });\n      // Only showinfo's own lines count - ffmpeg also prints the title, which may say HDR10+.\n      if (/side data - [^\\n]*(2094-?40|HDR10\\+)/i.test(text)) return { found: true };\n      if (/\\bn: *\\d+ pts:/.test(text)) looked += 1;\n    }\n    return { found: false, looked, why: why.slice(0, 120) };\n  };\n  // Both exits that lead to a transcode go through here. If no point could be\n  // read, the original is kept: no later gate would notice HDR10+ going missing\n  // (scores are tone-mapped without it), and after Replace it is gone for good.\n  const transcode = async (line) => {\n    if (isPq) {\n      const hdr10p = await hdr10PlusInFrames();\n      if (hdr10p.found || hdr10p.looked === 0) {\n        args.jobLog(hdr10p.found\n          ? 'Bitrate gate: HDR10+ dynamic metadata found in the frames - skipping AV1 (no HDR10+ passthrough), keeping the original video.'\n          : `Bitrate gate: could not check the frames for HDR10+ (${hdr10p.why}) - skipping AV1, keeping the original video.`);\n        return { outputFileObj: args.inputFileObj, outputNumber: 2, variables: args.variables };\n      }\n      args.jobLog(`Bitrate gate: no HDR10+ in the frames checked (${hdr10p.looked} of ${HDR10P_POINTS.length} points readable).`);\n    }\n    args.jobLog(line);\n    return { outputFileObj: args.inputFileObj, outputNumber: 1, variables: args.variables };\n  };\n\n  if (videoKbps === null) {\n    // Couldn't determine bitrate at all - fail open (attempt the transcode).\n    // compareFileSize still catches a bad outcome; skipping here would just\n    // trade a wasted encode for a permanently un-cleaned-up file.\n    return transcode(`Bitrate gate: could not determine source video bitrate - proceeding to transcode. [${profile}/${tier}]`);\n  }\n\n  if (videoKbps < threshold) {\n    args.jobLog(`Bitrate gate: source ~${Math.round(videoKbps)} kbps < ${threshold} kbps threshold [${profile}/${tier}] - skipping AV1, keeping the original video.`);\n    return { outputFileObj: args.inputFileObj, outputNumber: 2, variables: args.variables };\n  }\n\n  return transcode(`Bitrate gate: source ~${Math.round(videoKbps)} kbps >= ${threshold} kbps threshold [${profile}/${tier}] - proceeding to transcode.`);\n};\n"
+      },
+      "fpEnabled": true,
+      "id": "bitrateGate",
+      "position": {
+        "x": 700,
+        "y": 500
+      }
+    },
+    {
+      "name": "Quality Gate (SSIMULACRA2, 5 points x 8 frames, keep original < 80)",
+      "sourceRepo": "Community",
+      "pluginName": "customFunction",
+      "version": "1.0.0",
+      "inputsDB": {
+        "code": "module.exports = async (args) => {\n  // ====================== QUALITY GATE (SSIMULACRA2) ======================\n  // Runs after Execute, before Replace, while BOTH the new file and the\n  // original still exist - that's the only window where a comparison is\n  // possible, since Replace destroys the original.\n  //\n  //   output 1 -> keep the AV1 encode (Replace Original File)\n  //   output 2 -> mean score below MIN_SCORE: discard the encode, keep the\n  //               original video. Wired into the same Set Original File path\n  //               the size guard uses: the original is not rewritten, only its\n  //               default flags are checked and fixed in place.\n  //\n  // One frame swung 10-15 points during calibration depending on which frame\n  // was sampled - too noisy to throw away a 40 minute encode on. So this\n  // scores 5 points spread across the runtime and gates on a trimmed mean:\n  // the best and the worst point are dropped. A black or fade\n  // frame scores ~97 and once carried a ~75 episode over the line on a plain\n  // mean (Mentalist S02E04, v17); one bad grab can sink a good encode the\n  // same way.\n  // Lives in appdata, mounted read-only at /tools - keeps it out of reach of\n  // share permission sweeps, which stripped its +x bit once already.\n  const SS2 = '/tools/ssimulacra2_rs';\n  const MIN_SCORE = 80;                                   // mean below this -> keep original\n  const SAMPLE_POINTS = [0.15, 0.325, 0.5, 0.675, 0.85];  // past OPs, before credits\n  const MIN_SAMPLES = 3;                                  // fewer usable points = unscored\n  // QSV encodes in a repeating 4-frame pattern with one anchor frame ~13 points\n  // over the rest (Mad Men S06E10 at q19: 83.6 / 70.7 / 68.5 / 68.5). A single\n  // frame per point made each point a draw on which kind it hit, so each point\n  // is now the mean of this many consecutive frames.\n  const FRAMES_PER_POINT = 8;\n  const MIN_FRAMES_PER_POINT = 6;                         // fewer = that point doesn't count\n  const SCORERS = 3;                                      // frames scored at once, as in Adaptive Quality\n  const MAX_SHORTFALL = 2;                                // seconds the new video may be shorter than the original\n  // If no score can be produced at all (binary lost +x again, frames won't\n  // extract...), keep the original rather than replace blind. That costs a\n  // wasted encode; replacing unchecked can cost the original.\n  const KEEP_ORIGINAL_IF_UNSCORED = true;\n  // Discord webhook for pings on low scores and cut-short files: the Tdarr global variable\n  // \"discord_webhook\" (Tools tab). Not set = off.\n  const WEBHOOK = String(((args.userVariables || {}).global || {}).discord_webhook || '').trim();\n  // ========================================================================\n\n  const notifyDiscord = async (title, lines, color) => {\n    if (!WEBHOOK || WEBHOOK.indexOf('discord.com') === -1) return;\n    try {\n      const https = require('https');\n      const u = new URL(WEBHOOK);\n      const body = JSON.stringify({\n        embeds: [{ title, color, description: lines.join('\\n'),\n                   timestamp: new Date().toISOString() }],\n      });\n      await new Promise((resolve) => {\n        const req = https.request({\n          hostname: u.hostname, port: u.port || (u.protocol === 'http:' ? 80 : 443),\n          path: u.pathname + u.search, method: 'POST',\n          headers: { 'Content-Type': 'application/json',\n                     'Content-Length': Buffer.byteLength(body) },\n          timeout: 10000,\n        }, (res) => { res.on('data', () => {}); res.on('end', resolve); });\n        req.on('error', resolve);\n        req.on('timeout', () => { req.destroy(); resolve(); });\n        req.write(body); req.end();\n      });\n    } catch (e) { /* monitoring must never break a transcode */ }\n  };\n\n  const { execFile } = require('child_process');\n  const fs = require('fs');\n  const path = require('path');\n\n  if (!args.variables.user) { args.variables.user = {}; }\n  const user = args.variables.user;\n\n  const pass = () => ({ outputFileObj: args.inputFileObj, outputNumber: 1, variables: args.variables });\n  const keep = () => {\n    // Output 2 used to loop back through Execute and land here again with the\n    // remuxed original - this flag lets such a second pass straight through.\n    // Nothing is remuxed on that path any more, so it is only a guard now.\n    user.qualityGateTripped = true;\n    return { outputFileObj: args.inputFileObj, outputNumber: 2, variables: args.variables };\n  };\n\n  const orig = String((args.originalLibraryFile && args.originalLibraryFile._id) || '');\n  const nu = String((args.inputFileObj && args.inputFileObj._id) || '');\n  const fileName = (orig || nu).split('/').pop();\n\n  // First real video stream - cover art shows up as video with attached_pic.\n  const videoOf = (fileObj) => (((fileObj && fileObj.ffProbeData) || {}).streams || [])\n    .find((s) => s.codec_type === 'video' && !(s.disposition && Number(s.disposition.attached_pic) === 1));\n  const origV = videoOf(args.originalLibraryFile);\n  const newV = videoOf(args.inputFileObj);\n\n  if (user.qualityGateTripped) {\n    args.jobLog('Quality gate: original already kept - passing the remux through to Replace.');\n    return pass();\n  }\n\n  const unscored = async (reason) => {\n    const action = KEEP_ORIGINAL_IF_UNSCORED ? 'keeping the original' : 'replacing without a score';\n    args.jobLog(`Quality gate: ${reason} - ${action}.`);\n    await notifyDiscord(\n      `Tdarr: quality gate could not score - ${KEEP_ORIGINAL_IF_UNSCORED ? 'kept original' : 'replaced unchecked'}`,\n      [reason, `\\`${fileName}\\``], 0xE67E22);\n    return KEEP_ORIGINAL_IF_UNSCORED ? keep() : pass();\n  };\n\n  const num = (v) => {\n    const n = Number(v);\n    return (v !== undefined && v !== null && v !== '' && Number.isFinite(n)) ? n : null;\n  };\n\n  // ------------------------------ cut short? ------------------------------\n  // ffmpeg exits 0 even when reading the source breaks off part way (a share\n  // that drops out, a damaged file): it closes the new file with what it has and\n  // Execute reports success. The size check only sees a smaller file, and the\n  // sample points below only fail when they lie past the cut. So the running\n  // times are compared first - for a video that was only copied as well.\n  // ffmpeg and mkvmerge write each track's length as a DURATION tag (DURATION-eng\n  // in older remuxes). ffmpeg copies the suffixed one over from the source, so\n  // the plain tag is read first.\n  const clock = (v) => {\n    const m = String(v || '').match(/^(\\d+):(\\d+):(\\d+(?:\\.\\d+)?)/);\n    return m ? Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]) : null;\n  };\n  const lengthOf = (fileObj, v) => {\n    const tags = (v && v.tags) || {};\n    const key = Object.keys(tags).find((k) => /^DURATION$/i.test(k))\n      || Object.keys(tags).find((k) => /^DURATION-[a-z]{2,3}$/i.test(k));\n    const whole = num((((fileObj && fileObj.ffProbeData) || {}).format || {}).duration);\n    const track = num(v && v.duration) ?? (key ? clock(tags[key]) : null);\n    // No track outlasts its file: a longer one is a leftover from another version.\n    const exact = track > 0 && (whole === null || track <= whole + 2);\n    return { secs: exact ? track : whole, exact };\n  };\n  const hms = (s) => [s / 3600, (s / 60) % 60, s % 60].map((n) => String(Math.floor(n)).padStart(2, '0')).join(':');\n  const before = lengthOf(args.originalLibraryFile, origV);\n  const after = lengthOf(args.inputFileObj, newV);\n  if (before.secs > 0) {\n    if (!(after.secs > 0)) return unscored('could not read the running time of the new file');\n    // The whole file runs as long as its longest track, which the language filter\n    // may have dropped - so that comparison gets more room.\n    const allowed = before.exact ? MAX_SHORTFALL : Math.max(5, before.secs * 0.01);\n    if (before.secs - after.secs > allowed) {\n      args.jobLog(`Quality gate: the new video runs ${hms(after.secs)}, the original ${hms(before.secs)} - cut short, keeping the original.`);\n      await notifyDiscord('Tdarr: new file was cut short - kept original',\n        [`**${hms(after.secs)}** of ${hms(before.secs)}`,\n         'Reading the source broke off part way - check the share, the disk and the file.',\n         `\\`${fileName}\\``], 0xE74C3C);\n      return keep();\n    }\n    args.jobLog(`Quality gate: running time ok (${hms(after.secs)} of ${hms(before.secs)}).`);\n  }\n\n  // Skip when video wasn't re-encoded - a stream copy always scores ~100.\n  const newCodec = String((newV && newV.codec_name) || '').toLowerCase();\n  const origCodec = String(user.origVideoCodec || (origV && origV.codec_name) || '').toLowerCase();\n  if (origCodec && newCodec && origCodec === newCodec) {\n    args.jobLog('Quality gate: video not re-encoded (stream copy) - nothing to score.');\n    return pass();\n  }\n\n  try { fs.accessSync(SS2, fs.constants.X_OK); } catch (e) {\n    return unscored(`${SS2} missing or not executable`);\n  }\n  if (!orig || !nu || !fs.existsSync(orig) || !fs.existsSync(nu)) {\n    return unscored('could not locate both files');\n  }\n\n  const durationOf = (fileObj, v) => num((((fileObj && fileObj.ffProbeData) || {}).format || {}).duration)\n    ?? num(v && v.duration);\n  const duration = durationOf(args.originalLibraryFile, origV) ?? durationOf(args.inputFileObj, newV);\n  if (!duration || duration <= 0) {\n    return unscored('could not determine duration');\n  }\n\n  // HDR needs tone-mapping to SDR before scoring, or the numbers are garbage -\n  // raw PQ dumped to PNG lands everything in the bottom third of the range.\n  // Decided once, from either file, so both frames always go through the same\n  // chain - scoring a tone-mapped frame against a raw one is meaningless.\n  const isHdrV = (v) => ['smpte2084', 'arib-std-b67'].includes(String((v && v.color_transfer) || '').toLowerCase());\n  const isHdr = isHdrV(origV) || isHdrV(newV);\n  const tone = isHdr\n    ? ['-vf', 'zscale=t=linear:npl=1000,tonemap=mobius:desat=0,zscale=p=bt709:t=bt709:m=bt709:r=tv,format=yuv420p']\n    : [];\n\n  // Each file is sought relative to its OWN first video frame, with\n  // -seek_timestamp so ffmpeg doesn't add the container start_time instead.\n  // Container start_time is the earliest of ALL streams, and the language\n  // filter drops audio tracks, so it can differ between the two files and\n  // land one of them a frame off - which on motion reads as a terrible score.\n  // Consecutive frames stay paired only if neither file gets frames dropped or\n  // duplicated on the way to PNG - hence passthrough.\n  const startOf = (v) => num(v && v.start_time) ?? 0;\n  // Never execFileSync here: up to 50 calls in a row would hold Node's event\n  // loop for minutes on 4K, and the worker could not report that it is alive.\n  const run = (cmd, argv, timeout) => new Promise((resolve, reject) => {\n    execFile(cmd, argv, { timeout, maxBuffer: 16 * 1024 * 1024 }, (err, stdout, stderr) => {\n      if (!err) { resolve(String(stdout)); return; }\n      const why = err.killed ? 'timed out' : (String(stderr || '').trim().split('\\n').pop() || err.message);\n      reject(new Error(`${path.basename(cmd)}: ${why}`.slice(0, 160)));\n    });\n  });\n  const grab = (src, v, t, out) => run('tdarr-ffmpeg',\n    ['-v', 'error', '-y', '-nostdin', '-seek_timestamp', '1', '-ss', (startOf(v) + t).toFixed(3),\n     '-i', src, '-map', '0:V:0', '-frames:v', String(FRAMES_PER_POINT), ...tone,\n     '-fps_mode', 'passthrough', out], 180000);\n  const score = async (a, b) => {\n    const out = await run(SS2, ['image', a, b], 120000);\n    const m = out.match(/score\\D*?(-?[0-9]+(?:\\.[0-9]+)?)/i) || out.match(/(-?[0-9]+\\.[0-9]+)/);\n    if (!m) throw new Error(`could not parse output: ${out.trim().slice(0, 60)}`);\n    return parseFloat(m[1]);\n  };\n  // Results come back in job order; a failed job leaves its Error in its place.\n  const pool = async (jobs, width) => {\n    const results = [];\n    let next = 0;\n    const lane = async () => {\n      while (next < jobs.length) {\n        const i = next;\n        next += 1;\n        try { results[i] = await jobs[i](); } catch (e) { results[i] = e; }\n      }\n    };\n    await Promise.all(Array.from({ length: Math.min(width, jobs.length) }, lane));\n    return results;\n  };\n  // Tdarr shows a job with no progress as stalled, so every finished ffmpeg or\n  // scorer call moves the percentage.\n  const tick = (share) => {\n    try {\n      if (typeof args.updateWorker === 'function') args.updateWorker({ percentage: Math.round(share * 100) });\n    } catch (e) { /* progress display only */ }\n  };\n\n  const scores = [];\n  const failures = [];\n  try {\n    const dir = fs.mkdtempSync('/tmp/qscore-');\n    try {\n      // One point at a time, so /tmp never holds more than one point's frames.\n      for (let i = 0; i < SAMPLE_POINTS.length; i += 1) {\n        const t = duration * SAMPLE_POINTS[i];\n        const a = path.join(dir, `a${i}_%d.png`);\n        const b = path.join(dir, `b${i}_%d.png`);\n        let calls = 0; // of the 2 extractions + FRAMES_PER_POINT scores\n        const step = () => {\n          calls += 1;\n          tick((i + calls / (2 + FRAMES_PER_POINT)) / SAMPLE_POINTS.length);\n        };\n        try {\n          await grab(orig, origV, t, a);\n          step();\n          await grab(nu, newV, t, b);\n          step();\n          const jobs = [];\n          for (let k = 1; k <= FRAMES_PER_POINT; k += 1) {\n            const fa = a.replace('%d', String(k));\n            const fb = b.replace('%d', String(k));\n            if (!fs.existsSync(fa) || !fs.existsSync(fb)) continue;\n            jobs.push(async () => { try { return await score(fa, fb); } finally { step(); } });\n          }\n          const results = await pool(jobs, SCORERS);\n          const frames = results.filter((r) => typeof r === 'number');\n          if (frames.length < MIN_FRAMES_PER_POINT) {\n            const lastError = results.filter((r) => r instanceof Error).pop();\n            throw new Error(`only ${frames.length}/${FRAMES_PER_POINT} frames scored `\n              + `(${lastError ? lastError.message : 'frames not extracted'})`);\n          }\n          scores.push(frames.reduce((x, y) => x + y, 0) / frames.length);\n        } catch (err) {\n          failures.push(`@${Math.round(t)}s ${String(err.message).split('\\n')[0].slice(0, 100)}`);\n        } finally {\n          fs.readdirSync(dir).filter((f) => f.startsWith(`a${i}_`) || f.startsWith(`b${i}_`))\n            .forEach((f) => { try { fs.rmSync(path.join(dir, f), { force: true }); } catch (e) { /* ignore */ } });\n          tick((i + 1) / SAMPLE_POINTS.length);\n        }\n      }\n    } finally {\n      try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) { /* ignore */ }\n    }\n  } catch (err) {\n    return unscored(`scoring error (${String(err.message).slice(0, 100)})`);\n  }\n\n  failures.forEach((f) => args.jobLog(`  quality gate: sample failed ${f}`));\n  if (scores.length < MIN_SAMPLES) {\n    return unscored(`only ${scores.length}/${SAMPLE_POINTS.length} points scored (${failures[0] || 'no detail'})`);\n  }\n\n  const sorted = scores.slice().sort((x, y) => x - y);\n  const trimmed = sorted.length >= 5 ? sorted.slice(1, -1) : sorted;\n  const mean = trimmed.reduce((x, y) => x + y, 0) / trimmed.length;\n  const worst = sorted[0];\n  const detail = scores.map((s) => s.toFixed(1)).join(' / ');\n  const kind = trimmed.length < sorted.length ? 'trimmed mean' : 'mean';\n  user.qualityScore = mean;\n  const passed = mean >= MIN_SCORE;\n  args.jobLog(`Quality gate (SSIMULACRA2, ${scores.length} points x ${FRAMES_PER_POINT} frames, ${kind}${isHdr ? ', tone-mapped' : ''}): `\n    + `mean ${mean.toFixed(2)}, worst ${worst.toFixed(2)} [${detail}] - `\n    + `${passed ? `pass (>= ${MIN_SCORE})` : `FAIL (< ${MIN_SCORE}), keeping original`}`);\n  if (passed) return pass();\n\n  const encInfo = [user.qual !== undefined ? `qual ${user.qual}` : '',\n    user.cpuFallbackUsed ? 'CPU fallback' : ''].filter(Boolean).join(', ');\n  await notifyDiscord('Tdarr: quality gate failed - kept original',\n    [`**${mean.toFixed(2)}** ${kind} over ${scores.length} points (gate ${MIN_SCORE})`,\n     `points: ${detail}`,\n     `\\`${fileName}\\``,\n     `AV1 encode discarded${encInfo ? ` (${encInfo})` : ''}`,\n     isHdr ? '_HDR, tone-mapped before scoring_' : ''].filter(Boolean),\n    0xE74C3C);\n  return keep();\n};\n"
+      },
+      "fpEnabled": true,
+      "id": "qualityScore",
+      "position": {
+        "x": 300,
+        "y": 620
+      }
+    },
+    {
+      "name": "Notify: CPU Fallback",
+      "sourceRepo": "Community",
+      "pluginName": "customFunction",
+      "version": "1.0.0",
+      "inputsDB": {
+        "code": "module.exports = async (args) => {\n  // Discord webhook for a ping when the CPU takes over: the Tdarr global variable\n  // \"discord_webhook\" (Tools tab). Not set = off.\n  const WEBHOOK = String(((args.userVariables || {}).global || {}).discord_webhook || '').trim();\n\n  const notifyDiscord = async (title, lines, color) => {\n    if (!WEBHOOK || WEBHOOK.indexOf('discord.com') === -1) return;\n    try {\n      const https = require('https');\n      const u = new URL(WEBHOOK);\n      const body = JSON.stringify({\n        embeds: [{ title, color, description: lines.join('\\n'),\n                   timestamp: new Date().toISOString() }],\n      });\n      await new Promise((resolve) => {\n        const req = https.request({\n          hostname: u.hostname, port: u.port || (u.protocol === 'http:' ? 80 : 443),\n          path: u.pathname + u.search, method: 'POST',\n          headers: { 'Content-Type': 'application/json',\n                     'Content-Length': Buffer.byteLength(body) },\n          timeout: 10000,\n        }, (res) => { res.on('data', () => {}); res.on('end', resolve); });\n        req.on('error', resolve);\n        req.on('timeout', () => { req.destroy(); resolve(); });\n        req.write(body); req.end();\n      });\n    } catch (e) { /* monitoring must never break a transcode */ }\n  };\n\n  // Read by the quality gate, so a failed-gate report can say which encoder made it.\n  if (!args.variables.user) { args.variables.user = {}; }\n  args.variables.user.cpuFallbackUsed = true;\n\n  // Two ways in: the GPU encode failed, or the node has no working AV1 GPU\n  // encoder - then none has been set yet. The second one used to switch to the\n  // CPU without a word, so a GPU missing from the container went unnoticed.\n  const streams = (args.variables.ffmpegCommand && args.variables.ffmpegCommand.streams) || [];\n  const gpuTried = streams.some((s) => (s.outputArgs || []).some((a) => /^av1_/.test(String(a))));\n\n  const f = String((args.originalLibraryFile && args.originalLibraryFile._id) || '').split('/').pop();\n  args.jobLog(gpuTried\n    ? `CPU FALLBACK: GPU encode failed, retrying in software - ${f}`\n    : `CPU FALLBACK: no working AV1 GPU encoder on this node, encoding in software - ${f}`);\n  await notifyDiscord('Tdarr: CPU fallback triggered',\n    [gpuTried ? 'GPU encode failed; retrying with SVT-AV1 in software.'\n      : 'This node has no working AV1 GPU encoder; encoding with SVT-AV1 in software. Check the GPU and its driver.',\n     '_This is slow and holds a worker slot until it is done._',\n     `\\`${f}\\``], 0xE67E22);\n  return { outputFileObj: args.inputFileObj, outputNumber: 1, variables: args.variables };\n};\n"
+      },
+      "fpEnabled": true,
+      "id": "notifyCpuFb",
+      "position": {
+        "x": 1300,
+        "y": 560
+      }
+    },
+    {
+      "name": "Dolby Vision 7 -> 8.1 (Apple TV)",
+      "sourceRepo": "Community",
+      "pluginName": "customFunction",
+      "version": "1.0.0",
+      "inputsDB": {
+        "code": "module.exports = async (args) => {\n  // ================= DOLBY VISION PROFILE 7 -> 8.1 =================\n  // UHD Blu-ray remuxes carry Dolby Vision profile 7 (base layer + enhancement\n  // layer). Apple TV 4K plays only profiles 5 and 8.1, so profile 7 shows as\n  // HDR10 there. dovi_tool rewrites the RPU to 8.1 and drops the enhancement\n  // layer; the base-layer video is stream-copied, never re-encoded. On MEL discs\n  // nothing visible is lost, on FEL discs a small refinement 10-bit panels\n  // barely show. As of 2026-11-02: Kill Bill Whole Bloody Affair, Dune Part Two.\n  //\n  //   output 1 -> nothing changed (not profile 7, or the conversion was skipped\n  //               or failed): on to Check File Extension exactly as before\n  //   output 2 -> converted file in the work dir: on to the language check,\n  //               then Replace Original File\n  //\n  // dovi_tool lives next to ssimulacra2_rs in appdata, mounted read-only at /tools.\n  const DOVI = '/tools/dovi_tool';\n  const MKVMERGE = 'mkvmerge';\n  // Discord webhook for a ping on every conversion or skip: the Tdarr global variable\n  // \"discord_webhook\" (Tools tab). Not set = off.\n  const WEBHOOK = String(((args.userVariables || {}).global || {}).discord_webhook || '').trim();\n  // =================================================================\n\n  const notifyDiscord = async (title, lines, color) => {\n    if (!WEBHOOK || WEBHOOK.indexOf('discord.com') === -1) return;\n    try {\n      const https = require('https');\n      const u = new URL(WEBHOOK);\n      const body = JSON.stringify({\n        embeds: [{ title, color, description: lines.join('\\n'),\n                   timestamp: new Date().toISOString() }],\n      });\n      await new Promise((resolve) => {\n        const req = https.request({\n          hostname: u.hostname, port: u.port || (u.protocol === 'http:' ? 80 : 443),\n          path: u.pathname + u.search, method: 'POST',\n          headers: { 'Content-Type': 'application/json',\n                     'Content-Length': Buffer.byteLength(body) },\n          timeout: 10000,\n        }, (res) => { res.on('data', () => {}); res.on('end', resolve); });\n        req.on('error', resolve);\n        req.on('timeout', () => { req.destroy(); resolve(); });\n        req.write(body); req.end();\n      });\n    } catch (e) { /* monitoring must never break a transcode */ }\n  };\n\n  const { spawn, spawnSync } = require('child_process');\n  const fs = require('fs');\n  const path = require('path');\n\n  if (!args.variables.user) { args.variables.user = {}; }\n  const same = () => ({ outputFileObj: args.inputFileObj, outputNumber: 1, variables: args.variables });\n\n  const num = (v) => {\n    const n = Number(v);\n    return (v !== undefined && v !== null && v !== '' && Number.isFinite(n)) ? n : null;\n  };\n  const gb = (bytes) => (bytes / 1e9).toFixed(1);\n\n  const src = String(args.inputFileObj._id);\n  const fileName = src.split('/').pop();\n  const probe = args.inputFileObj.ffProbeData || {};\n  const streams = probe.streams || [];\n  const doviOf = (s) => (s.side_data_list || []).find((sd) => sd.dv_profile !== undefined);\n  const video = streams.find((s) => s.codec_type === 'video' && doviOf(s));\n  const dovi = video && doviOf(video);\n  if (!dovi || Number(dovi.dv_profile) !== 7) {\n    return same();\n  }\n  args.jobLog(`Dolby Vision: profile 7 (enhancement layer ${Number(dovi.el_present_flag) === 1 ? 'present' : 'absent'}) - converting to 8.1 for Apple TV.`);\n\n  const work = [];\n  const cleanUp = () => work.forEach((f) => { try { fs.rmSync(f, { force: true }); } catch (e) { /* ignore */ } });\n  const giveUp = async (reason) => {\n    cleanUp();\n    args.jobLog(`Dolby Vision: ${reason} - leaving the file as profile 7.`);\n    await notifyDiscord('Tdarr: Dolby Vision 7 -> 8.1 skipped', [reason, `\\`${fileName}\\``], 0xE67E22);\n    return same();\n  };\n\n  if (video.codec_name !== 'hevc') return giveUp(`video is ${video.codec_name}, not hevc`);\n  // Single-track profile 7 only (enhancement layer inside the main stream, as\n  // MakeMKV writes it). An .m2ts carries the EL as a second track - not handled.\n  if (String(args.inputFileObj.container || fileName.split('.').pop()).toLowerCase() !== 'mkv') {\n    return giveUp('not an MKV');\n  }\n  try { fs.accessSync(DOVI, fs.constants.X_OK); } catch (e) {\n    return giveUp(`${DOVI} missing or not executable`);\n  }\n  const version = spawnSync(MKVMERGE, ['--version']);\n  if (version.error || version.status !== 0) return giveUp('mkvmerge not found');\n  args.jobLog(`  ${String(version.stdout).trim().split('\\n')[0]}`);\n  if (!args.workDir) return giveUp('no work dir');\n\n  // Room needed: raw HEVC + new MKV side by side in the work dir, then one more\n  // copy of the original next to it while Replace Original File swaps it in.\n  const srcBytes = fs.statSync(src).size;\n  const freeIn = (dir) => {\n    try { const s = fs.statfsSync(dir); return s.bavail * s.bsize; } catch (e) { return null; }\n  };\n  const dir = path.join(args.workDir, `${Date.now()}-dv81`);\n  fs.mkdirSync(dir, { recursive: true });\n  const freeWork = freeIn(dir);\n  const freeLib = freeIn(path.dirname(src));\n  if (freeWork !== null && freeWork < srcBytes * 2.1) {\n    return giveUp(`only ${gb(freeWork)} GB free in the work dir, needs ${gb(srcBytes * 2.1)} GB`);\n  }\n  if (freeLib !== null && freeLib < srcBytes * 1.05) {\n    return giveUp(`only ${gb(freeLib)} GB free in the library, needs ${gb(srcBytes * 1.05)} GB`);\n  }\n  if (freeWork === null || freeLib === null) args.jobLog('  could not read free space - going ahead');\n\n  const finished = (proc, label) => new Promise((resolve) => {\n    let err = '';\n    if (proc.stderr) proc.stderr.on('data', (d) => { err = (err + d).slice(-2000); });\n    proc.on('error', (e) => resolve({ code: -1, err: `${label}: ${e.message}` }));\n    proc.on('close', (code) => resolve({ code, err: err.trim() }));\n  });\n  // Tdarr shows a job with no progress as stalled, and these runs take a while.\n  const progress = (file, total, from, span) => {\n    if (typeof args.updateWorker !== 'function' || typeof setInterval !== 'function') return () => {};\n    const timer = setInterval(() => {\n      let size = 0;\n      try { size = fs.statSync(file).size; } catch (e) { /* not written yet */ }\n      args.updateWorker({ percentage: Math.min(99, Math.round(from + (span * size) / total)) });\n    }, 10000);\n    return () => clearInterval(timer);\n  };\n\n  // 1. video stream -> dovi_tool: RPU to 8.1, enhancement layer dropped\n  const hevc = path.join(dir, 'video.hevc');\n  const out = path.join(dir, `${fileName.replace(/\\.[^.]+$/, '')}.mkv`);\n  work.push(hevc, out);\n  const ff = spawn('tdarr-ffmpeg', ['-v', 'error', '-nostdin', '-i', src, '-map', `0:${video.index}`,\n    '-c:v', 'copy', '-bsf:v', 'hevc_mp4toannexb', '-f', 'hevc', '-'], { stdio: ['ignore', 'pipe', 'pipe'] });\n  const dv = spawn(DOVI, ['-m', '2', 'convert', '--discard', '-o', hevc, '-'], { stdio: ['pipe', 'ignore', 'pipe'] });\n  ff.stdout.on('error', () => {});\n  dv.stdin.on('error', () => {});\n  ff.stdout.pipe(dv.stdin);\n  const vBytes = num((video.tags || {}).NUMBER_OF_BYTES) || srcBytes;\n  let stop = progress(hevc, vBytes, 0, 60);\n  const [rf, rd] = await Promise.all([finished(ff, 'ffmpeg'), finished(dv, 'dovi_tool')]);\n  stop();\n  if (rf.code !== 0) return giveUp(`ffmpeg extract exited ${rf.code} (${rf.err.slice(-150)})`);\n  if (rd.code !== 0) return giveUp(`dovi_tool exited ${rd.code} (${rd.err.slice(-150)})`);\n\n  // 2. new video + every other track, chapter and attachment of the original\n  const fps = String(video.r_frame_rate || video.avg_frame_rate || '');\n  const startMs = Math.round((num(video.start_time) ?? 0) * 1000);\n  const mkvArgs = ['-q', '-o', out];\n  if (/^\\d+\\/[1-9]\\d*$/.test(fps)) mkvArgs.push('--default-duration', `0:${fps}p`);\n  if (startMs !== 0) mkvArgs.push('--sync', `0:${startMs}`);\n  mkvArgs.push(hevc, '--video-tracks', `!${video.index}`, src);\n  stop = progress(out, srcBytes, 60, 40);\n  const rm = await finished(spawn(MKVMERGE, mkvArgs, { stdio: ['ignore', 'pipe', 'pipe'] }), 'mkvmerge');\n  stop();\n  try { fs.rmSync(hevc, { force: true }); } catch (e) { /* ignore */ }\n  // mkvmerge: 0 = ok, 1 = finished with warnings, 2 = error\n  if (rm.code !== 0 && rm.code !== 1) return giveUp(`mkvmerge exited ${rm.code} (${rm.err.slice(-150)})`);\n\n  // 3. check the result before anything replaces the original\n  const info = spawnSync('tdarr-ffmpeg', ['-hide_banner', '-nostdin', '-i', out]);\n  const text = String(info.stderr || '');\n  const dur = text.match(/Duration: (\\d+):(\\d+):([\\d.]+)/);\n  const newDur = dur ? (Number(dur[1]) * 3600) + (Number(dur[2]) * 60) + Number(dur[3]) : null;\n  const oldDur = num((probe.format || {}).duration) ?? num(video.duration);\n  const count = (re) => (text.match(re) || []).length;\n  const want = (type) => streams.filter((s) => s.codec_type === type).length;\n  const outBytes = (() => { try { return fs.statSync(out).size; } catch (e) { return 0; } })();\n  const problems = [];\n  if (!/DOVI configuration record:[^\\n]*profile: 8\\b[^\\n]*el flag: 0/.test(text)) problems.push('no profile 8 Dolby Vision record');\n  if (newDur === null || oldDur === null || Math.abs(newDur - oldDur) > 1) problems.push(`duration ${newDur} vs ${oldDur}`);\n  if (count(/Stream #0:\\d+[^\\n]*: Audio:/g) !== want('audio')) problems.push('audio track count changed');\n  if (count(/Stream #0:\\d+[^\\n]*: Subtitle:/g) !== want('subtitle')) problems.push('subtitle track count changed');\n  if (outBytes < srcBytes * 0.6) problems.push(`output only ${gb(outBytes)} GB`);\n  if (problems.length > 0) return giveUp(`check failed: ${problems.join(', ')}`);\n\n  args.jobLog(`Dolby Vision: converted to profile 8.1 (enhancement layer dropped), ${gb(srcBytes)} GB -> ${gb(outBytes)} GB, `\n    + `${want('audio')} audio / ${want('subtitle')} subtitle tracks kept.`);\n  await notifyDiscord('Tdarr: Dolby Vision converted to profile 8.1',\n    [`${gb(srcBytes)} GB -> ${gb(outBytes)} GB, video stream-copied`, `\\`${fileName}\\``], 0x2ECC71);\n  args.variables.user.dvConverted = true;\n\n  // 4. hand the copy on with its details filled in. Tdarr scans a file itself\n  // when a node returns a new path, but the language check and Begin Command\n  // run on this data, so they get it from here as well. It is the original's\n  // probe with what the conversion changed put right: the Dolby Vision record,\n  // the sizes, and the track order. mkvmerge sorts tracks by type (video, audio,\n  // subtitles, the rest) and by input file within a type, so the new video is\n  // first; attachments and cover art are listed after the tracks.\n  const newProbe = JSON.parse(JSON.stringify(probe));\n  const newVideo = newProbe.streams[streams.indexOf(video)];\n  Object.assign(doviOf(newVideo), { dv_profile: 8, el_present_flag: 0, dv_bl_signal_compatibility_id: 1 });\n  delete newVideo.bit_rate;\n  Object.keys(newVideo.tags || {}).filter((k) => /^(BPS|NUMBER_OF_BYTES)(-|$)/i.test(k))\n    .forEach((k) => { delete newVideo.tags[k]; });\n  const orderOf = (s) => {\n    if (s === newVideo) return 0;\n    const cover = !!(s.disposition && Number(s.disposition.attached_pic) === 1);\n    const i = cover ? -1 : ['video', 'audio', 'subtitle'].indexOf(s.codec_type);\n    return i === -1 ? 4 : i + 1;\n  };\n  newProbe.streams = newProbe.streams.slice().sort((a, b) => orderOf(a) - orderOf(b))\n    .map((s, i) => ({ ...s, index: i }));\n  newProbe.format = {\n    ...newProbe.format,\n    filename: out,\n    size: String(outBytes),\n    bit_rate: String(Math.round((outBytes * 8) / newDur)),\n  };\n  const outputFileObj = {\n    ...args.inputFileObj,\n    _id: out,\n    file: out,\n    file_size: outBytes / (1024 * 1024), // MiB, as Tdarr stores it\n    ffProbeData: newProbe,\n  };\n  return { outputFileObj, outputNumber: 2, variables: args.variables };\n};\n"
+      },
+      "fpEnabled": true,
+      "id": "dvConvert",
+      "position": {
+        "x": 520,
+        "y": 380
+      }
+    },
+    {
+      "name": "Needs Language Cleanup? (after DV convert)",
+      "sourceRepo": "Community",
+      "pluginName": "customFunction",
+      "version": "1.0.0",
+      "inputsDB": {
+        "code": "module.exports = async (args) => {\n\n  // Both \"Needs Language Cleanup?\" nodes run this same code - paste any change\n  // into both. They act differently only because of the file they are handed:\n  //   - \"Needs Language Cleanup?\" gets the library original. It is not being\n  //     transcoded, so it is never rewritten: default flags are fixed in place\n  //     and spare tracks stay. Always output 2; output 1 is not wired.\n  //   - \"... (after DV convert)\" gets the profile 8.1 copy in the work dir. It\n  //     replaces the original either way, so it may be remuxed first.\n  //     output 1 -> remux, output 2 -> straight to Replace Original File.\n\n  // ========================= LANGUAGE CONFIG =========================\n  // A path SEGMENT starting with \"anime\" -> /Anime/, /Anime Movies/, /anime-tv/\n  const ANIME_DIR_REGEX = /(^|[/\\\\])anime[^/\\\\]*[/\\\\]/i;\n\n  // 'enm' is ISO 639-2 Middle English. Nobody means that - release groups use\n  // it to tag an alternate English track (e.g. honorifics vs non-honorifics).\n  const EN  = ['eng', 'en', 'en-us', 'en-gb', 'english', 'enm'];\n  const UK  = ['ukr', 'uk', 'uk-ua', 'ukrainian'];\n  const RU  = ['rus', 'ru', 'ru-ru', 'russian'];\n  const JA  = ['jpn', 'ja', 'jp', 'jap', 'ja-jp', 'japanese'];\n\n  const PROFILES = {\n    anime:  { audio: [...JA, ...EN, ...UK, ...RU], subtitle: [...EN, ...RU, ...UK] },\n    normal: { audio: [...EN, ...UK, ...RU], subtitle: [...EN, ...UK, ...RU] },\n  };\n\n  // Never dropped - an untagged or \"und\" track may be the only audio present.\n  const ALWAYS_KEEP = ['und', 'unknown', 'undetermined', 'mis', 'mul', 'zxx'];\n  // ===================================================================\n\n  // ===================== IS A REWRITE WORTH IT? ======================\n  // Dropping a track means rewriting the whole file: once into the work dir\n  // on the scratch SSD, then once more back into the library. The Odyssey\n  // (2026-11-16) rewrote 44.6 GB twice to shed 75 MB of French and Spanish\n  // subtitles - 0.17% of the file. So a remux is only ordered when the tracks\n  // to drop add up to MIN_DROP_BYTES, or to MIN_DROP_SHARE of the file.\n  // Below that the file is left as it is; the spare tracks cost nothing but\n  // a longer subtitle menu. (When the video is transcoded anyway, the\n  // language filter still drops everything - that path never comes here.)\n  // Only the DV copy can be remuxed at all - see mayRemux below.\n  const MIN_DROP_BYTES = 500 * 1024 * 1024;\n  const MIN_DROP_SHARE = 0.01;\n  // Assumed size of a subtitle track that carries no statistics tags.\n  const UNKNOWN_TEXT_SUB_BYTES = 200 * 1024;\n  const UNKNOWN_IMAGE_SUB_BYTES = 40 * 1024 * 1024;\n  // Default flags are a few bytes in the header: mkvpropedit rewrites them in\n  // place in about a second, where a remux copied the whole file to move one\n  // bit. Anything that goes wrong falls back to the remux for the DV copy; a\n  // library original keeps the flags it has.\n  const FIX_FLAGS_IN_PLACE = true;\n  // ===================================================================\n\n  const langOf = (s) => {\n    const l = s && s.tags ? s.tags.language : undefined;\n    return (l === undefined || l === null) ? null : String(l).toLowerCase();\n  };\n  const titleOf = (s) => String((s && s.tags && s.tags.title) || '');\n  const isKept = (profile, codecType, lang) => {\n    if (lang === null) return true;\n    if (ALWAYS_KEEP.includes(lang)) return true;\n    return PROFILES[profile][codecType].includes(lang);\n  };\n  // A \"dialogue\" subtitle carries the actual script - not signs/songs (\"S&S\"),\n  // not forced, not a commentary. The titles are often all there is to go by.\n  const NOT_DIALOGUE = /sign|song|karaoke|\\bS ?[&+/] ?S\\b|(?<!non[- ]?|not |un)forced|comment|надпис|песн|форсир|напис|пісн|форсов|комм?ент/i;\n  const isDialogueSub = (s) => !(s.disposition && Number(s.disposition.forced) === 1)\n    && !NOT_DIALOGUE.test(titleOf(s));\n  // Commentary, audio description, an isolated score: not the film's own sound.\n  const isExtraAudio = (s) => {\n    const d = (s && s.disposition) || {};\n    return [d.comment, d.visual_impaired, d.descriptions].some((v) => Number(v) === 1)\n      || /comment|descri|isolated|комм?ент|тифло/i.test(titleOf(s))\n      || /\\b(AD|DVS)\\b/.test(titleOf(s));\n  };\n  const isDefault = (s) => !!(s.disposition && Number(s.disposition.default) === 1);\n  const TEXT_SUB_CODECS = ['ass', 'ssa', 'subrip', 'srt', 'text', 'webvtt', 'mov_text'];\n  const isText = (s) => TEXT_SUB_CODECS.includes(String(s.codec_name || '').toLowerCase());\n\n  const remux = () => ({ outputFileObj: args.inputFileObj, outputNumber: 1, variables: args.variables });\n  const leave = () => ({ outputFileObj: args.inputFileObj, outputNumber: 2, variables: args.variables });\n\n  const path = String(\n    (args.originalLibraryFile && args.originalLibraryFile._id) || args.inputFileObj._id,\n  );\n  const profile = ANIME_DIR_REGEX.test(path) ? 'anime' : 'normal';\n  // The DV copy holds the same audio and subtitle tracks as the original (the\n  // converter compares the counts), so the original's probe data can stand in\n  // if the copy arrives without its own.\n  const hasProbe = (f) => (((f && f.ffProbeData) || {}).streams || []).length > 0;\n  const ownProbe = hasProbe(args.inputFileObj);\n  const probe = (ownProbe ? args.inputFileObj : (args.originalLibraryFile || {})).ffProbeData || {};\n  const streams = probe.streams || [];\n  const format = probe.format || {};\n\n  // Still at its library path = not being transcoded = never rewritten. The\n  // remux is built from the file's own probe data, so it needs that too.\n  const isLibraryOriginal = String(args.inputFileObj._id) === path;\n  const mayRemux = !isLibraryOriginal && ownProbe;\n  const noRemux = isLibraryOriginal\n    ? 'the file is not being transcoded, so it is not rewritten'\n    : 'the converted copy has no stream info of its own, so it is not remuxed';\n\n  if (streams.length === 0) {\n    args.jobLog(`[${profile}] no stream info for this file - languages and default flags not checked.`);\n    return leave();\n  }\n\n  let unwanted = streams.filter((s) => (s.codec_type === 'audio' || s.codec_type === 'subtitle')\n    && !isKept(profile, s.codec_type, langOf(s)));\n\n  // Mirror the filter's two safety nets. Without this, a file the filter\n  // would leave exactly as it is gets remuxed on every pass - Steins;Gate's\n  // English dialogue sub is tagged jpn, so it was dropped and then restored\n  // as \"looks mistagged\" every time.\n  const isMainAudio = (s) => langOf(s) !== null && PROFILES[profile].audio.includes(langOf(s))\n    && !isExtraAudio(s);\n  if (!streams.some((s) => s.codec_type === 'audio' && isMainAudio(s))) {\n    unwanted = unwanted.filter((s) => s.codec_type !== 'audio');\n  }\n  if (profile === 'anime') {\n    const keptSubs = streams.filter((s) => s.codec_type === 'subtitle' && !unwanted.includes(s));\n    if (!keptSubs.some(isDialogueSub)) {\n      const bytesOf = (s) => Number((s.tags && s.tags.NUMBER_OF_BYTES) || 0);\n      const restored = unwanted\n        .filter((s) => s.codec_type === 'subtitle' && isDialogueSub(s))\n        .filter((s) => !/japan|jpn|日本/i.test(titleOf(s)))\n        .sort((a, b) => (isText(b) - isText(a))\n          || (/full|dialog/i.test(titleOf(b)) - /full|dialog/i.test(titleOf(a)))\n          || (bytesOf(b) - bytesOf(a)))[0];\n      if (restored) {\n        unwanted = unwanted.filter((s) => s !== restored);\n      }\n    }\n  }\n\n  // ------------------- tracks to drop: worth a rewrite? -------------------\n  if (unwanted.length > 0) {\n    const num = (v) => {\n      const n = Number(v);\n      return (v !== undefined && v !== null && v !== '' && Number.isFinite(n)) ? n : null;\n    };\n    // mkvmerge writes the statistics tags as NUMBER_OF_BYTES / BPS, or with a\n    // language suffix (BPS-eng) in older remuxes.\n    const statTag = (s, name) => {\n      const tags = (s && s.tags) || {};\n      const key = name in tags ? name\n        : Object.keys(tags).find((k) => k.toUpperCase().startsWith(`${name}-`) && /^[a-z]{2,3}$/i.test(k.slice(name.length + 1)));\n      return key ? num(tags[key]) : null;\n    };\n    const duration = num(format.duration);\n    const sizeOf = (s) => {\n      const tagged = statTag(s, 'NUMBER_OF_BYTES');\n      if (tagged !== null) return tagged;\n      const bps = num(s.bit_rate) ?? statTag(s, 'BPS');\n      if (bps !== null && duration) return (bps * duration) / 8;\n      if (s.codec_type === 'subtitle') return isText(s) ? UNKNOWN_TEXT_SUB_BYTES : UNKNOWN_IMAGE_SUB_BYTES;\n      return null; // audio of unknown size - could be gigabytes\n    };\n    const fileMiB = num(args.inputFileObj.file_size);\n    const fileBytes = num(format.size) ?? (fileMiB !== null ? fileMiB * 1024 * 1024 : null);\n\n    const sizes = unwanted.map(sizeOf);\n    const dropBytes = sizes.reduce((a, b) => a + (b || 0), 0);\n    const mb = (b) => `${(b / 1048576).toFixed(b < 10 * 1048576 ? 1 : 0)} MB`;\n    const share = fileBytes ? `${((dropBytes / fileBytes) * 100).toFixed(2)}% of the file` : 'file size unknown';\n    const list = unwanted.map((s) => `${s.codec_type}:${langOf(s)}`).join(', ');\n\n    let why = null;\n    if (sizes.some((b) => b === null)) {\n      why = 'an audio track of unknown size is among them';\n    } else if (unwanted.some((s) => s.codec_type === 'audio' && isDefault(s))) {\n      // Leaving it in would leave a language nobody here speaks as the default.\n      why = 'one of them is the default audio track';\n    } else if (!fileBytes) {\n      why = 'the file size is unknown';\n    } else if (dropBytes >= MIN_DROP_BYTES || dropBytes >= fileBytes * MIN_DROP_SHARE) {\n      why = `${mb(dropBytes)}, ${share}`;\n    }\n    if (why && mayRemux) {\n      args.jobLog(`[${profile}] cleanup needed - ${unwanted.length} stream(s) to drop: ${list} (${why})`);\n      return remux();\n    }\n    args.jobLog(mayRemux\n      ? `[${profile}] ${unwanted.length} stream(s) could be dropped (${list}) but they are only ${mb(dropBytes)}, ${share}`\n        + ` - not worth rewriting ${(fileBytes / 1073741824).toFixed(1)} GB twice. Leaving them in.`\n      : `[${profile}] ${unwanted.length} spare stream(s) stay in (${list}; ${why || `${mb(dropBytes)}, ${share}`})`\n        + ` - ${noRemux}.`);\n  }\n\n  // Mirrors the default-flag choices in \"Language Filter + Default Tracks\",\n  // so a file is only left alone when the filter would not change its flags.\n  // The picks are made among the tracks the filter would keep; a spare track\n  // left in above is never the default.\n  const wanted = new Map(); // stream -> should it carry the default flag\n  const notes = [];\n\n  // A spare subtitle left in must not stay the default one - the filter would\n  // have dropped it, and a player would otherwise switch it on by itself.\n  const spareDefaultSubs = unwanted.filter((s) => s.codec_type === 'subtitle' && isDefault(s));\n  if (spareDefaultSubs.length > 0) {\n    spareDefaultSubs.forEach((s) => wanted.set(s, false));\n    notes.push(`${spareDefaultSubs.length} spare subtitle(s) left in carried the default flag`);\n  }\n\n  if (profile === 'anime') {\n    const onlyDefault = (list, pick) => isDefault(pick) && list.every((s) => s === pick || !isDefault(s));\n    const kept = streams.filter((s) => !unwanted.includes(s));\n\n    const audio = streams.filter((s) => s.codec_type === 'audio');\n    const jpnTrack = kept.find((s) => s.codec_type === 'audio' && JA.includes(langOf(s)) && !isExtraAudio(s));\n    if (jpnTrack && !onlyDefault(audio, jpnTrack)) {\n      audio.forEach((s) => wanted.set(s, s === jpnTrack));\n      notes.push('Japanese audio is not the only default audio');\n    }\n\n    const subs = streams.filter((s) => s.codec_type === 'subtitle');\n    const keptSubs = kept.filter((s) => s.codec_type === 'subtitle');\n    const subTrack = keptSubs.find((s) => EN.includes(langOf(s)) && isDialogueSub(s))\n      || keptSubs.find(isDialogueSub)\n      || keptSubs.find((s) => EN.includes(langOf(s)))\n      || keptSubs[0];\n    if (subTrack && !onlyDefault(subs, subTrack)) {\n      subs.forEach((s) => wanted.set(s, s === subTrack));\n      notes.push(`subtitle #${subTrack.index} \"${titleOf(subTrack)}\" is not the only default subtitle`);\n    }\n  }\n\n  if (wanted.size > 0) {\n    const what = notes.join('; ');\n    if (FIX_FLAGS_IN_PLACE) {\n      try {\n        const { execFile } = require('child_process');\n        const file = String(args.inputFileObj._id);\n        if (!/\\.mkv$/i.test(file)) throw new Error('not an MKV');\n        // mkvmerge and mkvpropedit report their errors on stdout; both exit 1\n        // when they finished with warnings.\n        const run = (cmd, argv, timeout) => new Promise((resolve, reject) => {\n          execFile(cmd, argv, { timeout, maxBuffer: 32 * 1024 * 1024 }, (err, stdout, stderr) => {\n            if (!err || err.code === 1) { resolve(String(stdout)); return; }\n            const said = String(stderr || stdout || '').trim().split('\\n').pop();\n            reject(new Error(`${cmd}: ${err.killed ? 'timed out' : (said || err.message)}`.slice(0, 160)));\n          });\n        });\n        // The Nth audio stream ffprobe lists is the Nth audio track mkvmerge\n        // lists - checked here, not assumed: the counts and the languages\n        // must agree before anything is written. Tracks are addressed by\n        // track number; UIDs are 64-bit and do not survive JSON.parse.\n        const MKV_TYPE = { audio: 'audio', subtitle: 'subtitles' };\n        const pairUp = async () => {\n          const info = JSON.parse(await run('mkvmerge', ['-J', file], 120000));\n          const tracks = (info && info.tracks) || [];\n          const pairs = [];\n          Object.keys(MKV_TYPE).forEach((type) => {\n            const ff = streams.filter((s) => s.codec_type === type);\n            const mk = tracks.filter((t) => t.type === MKV_TYPE[type]);\n            if (ff.length !== mk.length) {\n              throw new Error(`${type} track count differs (ffprobe ${ff.length}, mkvmerge ${mk.length})`);\n            }\n            ff.forEach((s, i) => {\n              if (!wanted.has(s)) return;\n              const props = mk[i].properties || {};\n              const a = langOf(s);\n              const b = props.language ? String(props.language).toLowerCase() : null;\n              if (a && b && a.length === 3 && b.length === 3 && a !== b) {\n                throw new Error(`${type} track ${i + 1} is ${a} to ffprobe but ${b} to mkvmerge`);\n              }\n              if (!Number.isInteger(props.number)) throw new Error(`${type} track ${i + 1} has no track number`);\n              pairs.push({ number: props.number, now: props.default_track === true, want: wanted.get(s) });\n            });\n          });\n          return pairs;\n        };\n        const edits = [];\n        (await pairUp()).filter((p) => p.now !== p.want).forEach((p) => {\n          edits.push('--edit', `track:@${p.number}`, '--set', `flag-default=${p.want ? 1 : 0}`);\n        });\n        if (edits.length === 0) throw new Error('mkvmerge reads the flags as already correct, ffprobe does not');\n        await run('mkvpropedit', [file, ...edits], 300000);\n        const stillWrong = (await pairUp()).filter((p) => p.now !== p.want).length;\n        if (stillWrong > 0) throw new Error(`${stillWrong} flag(s) still wrong after mkvpropedit`);\n        args.jobLog(`[${profile}] ${what} - fixed in place with mkvpropedit (${edits.length / 4} track flag(s) changed), no remux.`);\n        return leave();\n      } catch (err) {\n        args.jobLog(`[${profile}] could not fix the default flags in place (${String(err.message).slice(0, 160)})`\n          + `${mayRemux ? ' - remuxing instead' : ''}.`);\n      }\n    }\n    if (!mayRemux) {\n      args.jobLog(`[${profile}] ${what} - left as it is: ${noRemux}.`);\n      return leave();\n    }\n    args.jobLog(`[${profile}] ${what} - remuxing to fix flags.`);\n    return remux();\n  }\n\n  // Audio flags are only ever moved for anime, to the Japanese track - so when\n  // a spare track is the default audio, say that rather than \"already correct\".\n  const spareDefaultAudio = unwanted.find((s) => s.codec_type === 'audio' && isDefault(s));\n  if (spareDefaultAudio) {\n    args.jobLog(`[${profile}] subtitle default flags already correct; the default audio (${langOf(spareDefaultAudio)})`\n      + ' is one of the spare tracks and stays the default.');\n    return leave();\n  }\n  args.jobLog(unwanted.length > 0\n    ? `[${profile}] default flags already correct - nothing to do.`\n    : `[${profile}] languages and default flags already correct - nothing to do.`);\n  return leave();\n};\n"
+      },
+      "fpEnabled": true,
+      "id": "needsLangFixDv",
+      "position": {
+        "x": 120,
+        "y": 430
+      }
+    },
+    {
+      "name": "Adaptive Quality (SSIMULACRA2 target 82)",
+      "sourceRepo": "Community",
+      "pluginName": "customFunction",
+      "version": "1.0.0",
+      "inputsDB": {
+        "code": "module.exports = async (args) => {\n  // ============ ADAPTIVE QUALITY (SSIMULACRA2 target search) ============\n  // Runs on the Intel QSV path, before the encoder is set up. Instead of one\n  // fixed global_quality for everything, it encodes a few short clips of THIS\n  // file at a trial quality, scores them against the source with ssimulacra2_rs\n  // and searches for the highest global_quality (smallest file) whose clips\n  // still reach TARGET.\n  //\n  //   output 1 -> encode at the chosen user.qual. The full-file quality gate\n  //               still runs after Execute, so a bad pick costs an encode, never\n  //               the original.\n  //   output 2 -> not worth encoding: no quality in range reaches TARGET, or the\n  //               one that does would keep more than MAX_RATIO of the source\n  //               video. Wired to Check File Extension, the path a low-bitrate\n  //               skip takes, so the language cleanup still runs.\n  //\n  // Why: at the fixed qual 19, grainy film (Mad Men, The Mentalist) failed the\n  // gate 126 times between 2026-10-29 and 11-06 - about 27 hours of encodes\n  // thrown away - while anime passed with points to spare at ~50% size.\n  //\n  // Any error here (missing tool, unreadable probe, a clip that won't encode)\n  // falls back to the fixed qual set before this node, exactly as v18 did.\n  const SS2 = '/tools/ssimulacra2_rs';\n  // Clip score to reach - 2 points over the gate's 80. It was 83 in v19; on\n  // True Detective S03 (2026-11-09) four episodes topped out at 82.1-82.7 and\n  // were kept whole while S03E02 (83.7) shrank to 45%. The clips have matched\n  // the gate within 0.1 on every live encode so far, so 2 points is margin enough.\n  const TARGET = 82;\n  const MAX_RATIO = 0.75;         // skip unless the AV1 video is at most 75% of the source\n  const MIN_Q = 14;               // best quality the search will try\n  const MAX_Q = 30;               // worst quality the search will try\n  const MAX_STEPS = 4;            // trial encodes per file\n  const SLOPE_GUESS = 1.0;        // score points per qual step, until two trials measure it\n  const MAX_FIRST_JUMP = 6;       // how far the guess may move before the slope is measured\n  // The quality gate's own 5 points, so both measure the same scenes.\n  const CLIP_POINTS = [0.15, 0.325, 0.5, 0.675, 0.85];\n  const CLIP_FRAMES = 192;        // ~8 s at 24 fps\n  // QSV encodes in a repeating 4-frame pattern: one anchor frame ~13 points\n  // over the other three (Mad Men S06E10 at q19: 83.6 / 70.7 / 68.5 / 68.5).\n  // Scoring only frames at multiples of 16 picked anchors every time and ran\n  // ~12 points over the gate, so each clip is scored on 8 consecutive frames\n  // and the gate does the same. Frame 96 is clear of the clip's opening keyframe.\n  const SCORE_FROM = 96;\n  const SCORE_COUNT = 8;\n  const MIN_FRAMES_PER_CLIP = 6;  // fewer = that clip doesn't count\n  const MIN_CLIPS = 3;            // fewer usable clips = the trial doesn't count\n  // Where the last result for each show is kept, so the next episode starts\n  // its search there. Advisory only: unreadable or missing means \"start fresh\".\n  const CACHE = '/temp/adaptive-qual-cache.json';\n  // =======================================================================\n\n  const { execFile } = require('child_process');\n  const fs = require('fs');\n  const path = require('path');\n\n  if (!args.variables.user) { args.variables.user = {}; }\n  const user = args.variables.user;\n  const fixed = Number(user.qual) || 19;\n\n  const encode = () => ({ outputFileObj: args.inputFileObj, outputNumber: 1, variables: args.variables });\n  const fallback = (reason) => {\n    user.qual = fixed;\n    args.jobLog(`Adaptive quality: ${reason} - using the fixed qual ${fixed}.`);\n    return encode();\n  };\n  const skip = (reason) => {\n    args.jobLog(`Adaptive quality: ${reason} - not encoding, keeping the original video.`);\n    return { outputFileObj: args.inputFileObj, outputNumber: 2, variables: args.variables };\n  };\n\n  const num = (v) => {\n    const n = Number(v);\n    return (v !== undefined && v !== null && v !== '' && Number.isFinite(n)) ? n : null;\n  };\n  const pct = (r) => (r === null ? 'unknown share' : `${Math.round(r * 100)}%`);\n\n  const src = String(args.inputFileObj._id);\n  const fileName = src.split('/').pop();\n  const probe = args.inputFileObj.ffProbeData || {};\n  const streams = probe.streams || [];\n  const format = probe.format || {};\n  // First real video stream - cover art shows up as video with attached_pic.\n  const video = streams.find((s) => s.codec_type === 'video'\n    && !(s.disposition && Number(s.disposition.attached_pic) === 1));\n  if (!video) return fallback('no video stream in the probe');\n\n  const duration = num(format.duration) ?? num(video.duration);\n  const fpsOf = (r) => {\n    const m = String(r || '').match(/^(\\d+)\\/(\\d+)$/);\n    return m ? (Number(m[2]) ? Number(m[1]) / Number(m[2]) : null) : num(r);\n  };\n  const fps = fpsOf(video.r_frame_rate) || fpsOf(video.avg_frame_rate);\n  if (!duration || !fps) return fallback('could not read the duration or frame rate');\n  const clipSecs = CLIP_FRAMES / fps;\n  if (duration < clipSecs * CLIP_POINTS.length * 2) {\n    return fallback(`only ${Math.round(duration)} s long, too short to sample`);\n  }\n  try { fs.accessSync(SS2, fs.constants.X_OK); } catch (e) {\n    return fallback(`${SS2} missing or not executable`);\n  }\n  if (!args.workDir) return fallback('no work dir');\n\n  // Same video bitrate the bitrate gate works from: the stream's own figure,\n  // else the container's minus every other stream's. mkvmerge writes the\n  // statistics tag as BPS, or as BPS-eng (BPS-<lang>) in older remuxes. A figure\n  // above the whole file's bitrate is a leftover and ignored, as in the gate.\n  const tagBps = (s) => {\n    const tags = (s && s.tags) || {};\n    const key = 'BPS' in tags ? 'BPS' : Object.keys(tags).find((k) => /^BPS-[a-z]{2,3}$/i.test(k));\n    return key ? num(tags[key]) : null;\n  };\n  const plausible = (bps) => (num(format.bit_rate) > 0 && bps > num(format.bit_rate) * 1.05 ? null : bps);\n  const streamBps = (s) => plausible(num(s && s.bit_rate)) ?? plausible(tagBps(s));\n  let srcBps = streamBps(video);\n  if (srcBps === null && num(format.bit_rate) !== null) {\n    const others = streams.filter((s) => s !== video).map(streamBps)\n      .filter((v) => v !== null).reduce((a, b) => a + b, 0);\n    srcBps = Math.max(num(format.bit_rate) - others, 0) || null;\n  }\n\n  // HDR is tone-mapped to SDR before scoring, the same chain as the quality\n  // gate, so a clip score and a gate score mean the same thing.\n  const isHdr = ['smpte2084', 'arib-std-b67'].includes(String(video.color_transfer || '').toLowerCase());\n  const pick = `select=between(n\\\\,${SCORE_FROM}\\\\,${SCORE_FROM + SCORE_COUNT - 1})`;\n  const vf = isHdr\n    ? `${pick},zscale=t=linear:npl=1000,tonemap=mobius:desat=0,zscale=p=bt709:t=bt709:m=bt709:r=tv,format=yuv420p`\n    : pick;\n  // Source and clip are both cut with the same accurate input seek, so frame n\n  // of a clip is frame n after the seek point in the source. -seek_timestamp\n  // keeps ffmpeg from adding the container start_time (see the quality gate).\n  const startOf = num(video.start_time) ?? 0;\n  const seek = (t) => ['-seek_timestamp', '1', '-ss', (startOf + t).toFixed(3)];\n  // Each clip starts SCORE_FROM frames before its point, so the frames scored\n  // are the very frames the gate will grab there after the full encode.\n  const starts = CLIP_POINTS.map((p) => Math.max(0,\n    Math.min(duration * p - SCORE_FROM / fps, duration - clipSecs - 1)));\n\n  const run = (cmd, argv, timeout) => new Promise((resolve, reject) => {\n    execFile(cmd, argv, { timeout, maxBuffer: 16 * 1024 * 1024 }, (err, stdout, stderr) => {\n      if (!err) { resolve(String(stdout)); return; }\n      const why = err.killed ? 'timed out' : (String(stderr || '').trim().split('\\n').pop() || err.message);\n      reject(new Error(`${path.basename(cmd)}: ${why}`.slice(0, 160)));\n    });\n  });\n  const exists = (f) => { try { return fs.statSync(f).size > 0; } catch (e) { return false; } };\n  const ssim = async (a, b) => {\n    const out = await run(SS2, ['image', a, b], 120000);\n    const m = out.match(/score\\D*?(-?[0-9]+(?:\\.[0-9]+)?)/i) || out.match(/(-?[0-9]+\\.[0-9]+)/);\n    if (!m) throw new Error(`could not parse: ${out.trim().slice(0, 60)}`);\n    return parseFloat(m[1]);\n  };\n  // A few scorers at once: each is single-file work, and 4K frames are slow.\n  const pool = async (jobs, width) => {\n    const results = [];\n    let next = 0;\n    const lane = async () => {\n      while (next < jobs.length) {\n        const i = next;\n        next += 1;\n        try { results[i] = await jobs[i](); } catch (e) { results[i] = e; }\n      }\n    };\n    await Promise.all(Array.from({ length: Math.min(width, jobs.length) }, lane));\n    return results;\n  };\n  const tick = (share) => {\n    try {\n      if (typeof args.updateWorker === 'function') args.updateWorker({ percentage: Math.round(share * 100) });\n    } catch (e) { /* progress display only */ }\n  };\n\n  // ------------------------------ per-show cache ------------------------------\n  const showKey = (() => {\n    const dir = path.dirname(src);\n    return /^(season|specials)\\b/i.test(path.basename(dir)) ? path.dirname(dir) : dir;\n  })();\n  const readCache = () => {\n    try {\n      const all = JSON.parse(fs.readFileSync(CACHE, 'utf8'));\n      return all && typeof all === 'object' && !Array.isArray(all) ? all : {};\n    } catch (e) { return {}; }\n  };\n  const writeCache = (entry) => {\n    try {\n      const all = readCache();\n      all[showKey] = entry;\n      const tmp = `${CACHE}.${Date.now()}.tmp`;\n      fs.writeFileSync(tmp, JSON.stringify(all, null, 1));\n      fs.renameSync(tmp, CACHE);\n    } catch (e) { args.jobLog(`  could not update ${CACHE} (${e.message})`); }\n  };\n  const cached = readCache()[showKey];\n  const cachedQ = cached && num(cached.q);\n  const startQ = Math.min(MAX_Q, Math.max(MIN_Q, cachedQ ?? fixed));\n\n  args.jobLog(`Adaptive quality: target ${TARGET}${isHdr ? ' (tone-mapped)' : ''}, `\n    + `${CLIP_POINTS.length} clips x ${CLIP_FRAMES} frames, starting at q${startQ}`\n    + `${cachedQ !== null && cachedQ !== undefined ? ' (last result for this show)' : ''}; `\n    + `source video ${srcBps ? `${Math.round(srcBps / 1000)} kbps` : 'bitrate unknown'}.`);\n\n  const dir = path.join(args.workDir, `${Date.now()}-aq`);\n  const tried = new Map();\n  try {\n    fs.mkdirSync(dir, { recursive: true });\n\n    // 1. reference frames, once\n    for (let i = 0; i < starts.length; i += 1) {\n      await run('tdarr-ffmpeg', ['-v', 'error', '-y', '-nostdin', ...seek(starts[i]), '-i', src,\n        '-map', '0:V:0', '-vf', vf, '-fps_mode', 'passthrough', '-frames:v', String(SCORE_COUNT),\n        path.join(dir, `ref${i}_%d.png`)], 600000);\n    }\n\n    // 2. one trial: encode every clip at q, score the picked frames\n    const measure = async (q) => {\n      let bytes = 0;\n      const jobs = [];\n      for (let i = 0; i < starts.length; i += 1) {\n        const clip = path.join(dir, `q${q}c${i}.mkv`);\n        await run('tdarr-ffmpeg', ['-v', 'error', '-y', '-nostdin', ...seek(starts[i]), '-i', src,\n          '-map', '0:V:0', '-frames:v', String(CLIP_FRAMES), '-c:v', 'av1_qsv',\n          '-global_quality', String(q), '-preset', 'veryslow', '-max_muxing_queue_size', '1024', clip], 1800000);\n        bytes += fs.statSync(clip).size;\n        await run('tdarr-ffmpeg', ['-v', 'error', '-y', '-nostdin', '-i', clip, '-map', '0:V:0',\n          '-vf', vf, '-fps_mode', 'passthrough', '-frames:v', String(SCORE_COUNT),\n          path.join(dir, `q${q}c${i}_%d.png`)], 600000);\n        try { fs.rmSync(clip, { force: true }); } catch (e) { /* ignore */ }\n        for (let k = 1; k <= SCORE_COUNT; k += 1) {\n          const a = path.join(dir, `ref${i}_${k}.png`);\n          const b = path.join(dir, `q${q}c${i}_${k}.png`);\n          jobs.push({ clip: i, run: async () => {\n            if (!exists(a) || !exists(b)) throw new Error(`clip ${i} frame ${SCORE_FROM + k - 1} not extracted`);\n            return ssim(a, b);\n          } });\n        }\n      }\n      const results = await pool(jobs.map((j) => j.run), 3);\n      fs.readdirSync(dir).filter((f) => f.startsWith(`q${q}c`))\n        .forEach((f) => { try { fs.rmSync(path.join(dir, f), { force: true }); } catch (e) { /* ignore */ } });\n      // One score per clip (the mean of its frames), then the gate's trimmed\n      // mean across clips: with 5, the best and the worst clip are dropped.\n      const clipMeans = [];\n      let firstError = null;\n      starts.forEach((s, i) => {\n        const own = results.filter((r, j) => jobs[j].clip === i);\n        const ok = own.filter((r) => typeof r === 'number');\n        if (!firstError) firstError = own.find((r) => r instanceof Error) || null;\n        if (ok.length >= MIN_FRAMES_PER_CLIP) clipMeans.push(ok.reduce((x, y) => x + y, 0) / ok.length);\n      });\n      if (clipMeans.length < MIN_CLIPS) {\n        throw new Error(`only ${clipMeans.length}/${starts.length} clips scored at q${q}`\n          + `${firstError ? ` (${firstError.message})` : ''}`);\n      }\n      const sorted = clipMeans.slice().sort((x, y) => x - y);\n      const trimmed = sorted.length >= 5 ? sorted.slice(1, -1) : sorted;\n      const score = trimmed.reduce((x, y) => x + y, 0) / trimmed.length;\n      const ratio = srcBps ? ((bytes * 8) / (starts.length * clipSecs)) / srcBps : null;\n      args.jobLog(`  q${q}: score ${score.toFixed(2)} (clips ${clipMeans.map((c) => c.toFixed(1)).join(' / ')}), `\n        + `video ~${pct(ratio)} of the source`);\n      return { q, score, ratio, worst: sorted[0] };\n    };\n\n    // 3. the search. Higher q = smaller file and lower score. A passing trial\n    //    rules out every lower q, a failing one every higher q.\n    let lo = MIN_Q;\n    let hi = MAX_Q;\n    let q = startQ;\n    let best = null;\n    let tooBig = null;\n    const nextQ = () => {\n      const pts = [...tried.values()];\n      const pass = pts.filter((p) => p.score >= TARGET).sort((a, b) => b.q - a.q)[0];\n      const fail = pts.filter((p) => p.score < TARGET).sort((a, b) => a.q - b.q)[0];\n      const two = pass && fail ? [pass, fail]\n        : pts.slice().sort((a, b) => Math.abs(a.score - TARGET) - Math.abs(b.score - TARGET)).slice(0, 2);\n      let slope = SLOPE_GUESS;\n      if (two.length === 2 && two[0].q !== two[1].q) {\n        const s = (two[0].score - two[1].score) / (two[1].q - two[0].q);\n        if (s > 0.2) slope = Math.min(s, 4);\n      }\n      const ref = pass && fail ? ((pass.score - TARGET) < (TARGET - fail.score) ? pass : fail) : (pass || fail);\n      let jump = (ref.score - TARGET) / slope;\n      if (pts.length === 1) jump = Math.max(-MAX_FIRST_JUMP, Math.min(MAX_FIRST_JUMP, jump));\n      return Math.min(hi, Math.max(lo, Math.floor(ref.q + jump)));\n    };\n    for (let step = 1; step <= MAX_STEPS; step += 1) {\n      tick((step - 1) / MAX_STEPS);\n      const r = await measure(q);\n      tried.set(q, r);\n      if (r.score >= TARGET) {\n        if (!best || r.q > best.q) best = r;\n        lo = q + 1;\n      } else {\n        // Lower q only makes the file bigger - nothing left to win.\n        if (r.ratio !== null && r.ratio >= MAX_RATIO) { tooBig = r; break; }\n        hi = q - 1;\n      }\n      if (lo > hi) break;\n      q = nextQ();\n    }\n    tick(1);\n\n    const trials = [...tried.keys()].map((t) => `q${t}`).join(', ');\n    let reason = null;\n    if (tooBig) {\n      reason = `q${tooBig.q} already keeps ${pct(tooBig.ratio)} of the video and scores only `\n        + `${tooBig.score.toFixed(2)} (target ${TARGET})`;\n    } else if (!best) {\n      const top = [...tried.values()].sort((a, b) => b.score - a.score)[0];\n      reason = `nothing reached ${TARGET} (tried ${trials}; best ${top.score.toFixed(2)} at q${top.q})`;\n    } else if (best.ratio !== null && best.ratio > MAX_RATIO) {\n      reason = `q${best.q} reaches ${best.score.toFixed(2)} but keeps ${pct(best.ratio)} of the video`;\n    }\n    writeCache({\n      q: reason ? null : best.q,\n      score: best ? Number(best.score.toFixed(2)) : null,\n      ratio: best && best.ratio !== null ? Number(best.ratio.toFixed(2)) : null,\n      skipped: !!reason,\n      trials: [...tried.values()].map((r) => [r.q, Number(r.score.toFixed(2))]),\n      file: fileName,\n      at: new Date().toISOString(),\n    });\n    if (reason) return skip(reason);\n\n    user.qual = best.q;\n    user.adaptiveQual = { q: best.q, score: Number(best.score.toFixed(2)), ratio: best.ratio };\n    args.jobLog(`Adaptive quality: q${best.q} - clips score ${best.score.toFixed(2)}, `\n      + `video ~${pct(best.ratio)} of the source (tried ${trials}).`);\n    return encode();\n  } catch (err) {\n    return fallback(`search failed (${String(err.message).slice(0, 160)})`);\n  } finally {\n    try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) { /* ignore */ }\n  }\n};\n"
+      },
+      "fpEnabled": true,
+      "id": "adaptiveQual",
+      "position": {
+        "x": 733.6727287438341,
+        "y": 695.4084843914435
+      }
+    },
+    {
+      "name": "Small Enough? (video <= 75%)",
+      "sourceRepo": "Community",
+      "pluginName": "customFunction",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "sizeLimit",
+      "position": {
+        "x": 430,
+        "y": 560
+      },
+      "inputsDB": {
+        "code": "module.exports = async (args) => {\n  // ========================== SMALL ENOUGH? ==========================\n  // Adaptive Quality only encodes when the AV1 video comes out at 75% of the\n  // source video or less. It runs on Intel QSV alone, so NVENC, CPU and\n  // fixed-quality encodes just had to be smaller by a hair to replace the\n  // original: a second lossy generation for next to nothing. They get the same\n  // limit here.\n  //\n  //   output 1 -> small enough, or no way to tell: on to the quality gate\n  //   output 2 -> not worth it: keep the original\n  const MAX_RATIO = 0.75;  // same as in Adaptive Quality\n  // ===================================================================\n\n  const user = args.variables.user || {};\n  const go = (outputNumber) => ({ outputFileObj: args.inputFileObj, outputNumber, variables: args.variables });\n  // A search that was followed by a CPU fallback says nothing about the CPU encode.\n  if (user.adaptiveQual && !user.cpuFallbackUsed) {\n    args.jobLog('Size limit: already checked by Adaptive Quality.');\n    return go(1);\n  }\n\n  const num = (v) => {\n    const n = Number(v);\n    return (v !== undefined && v !== null && v !== '' && Number.isFinite(n)) ? n : null;\n  };\n  // Both files are measured the same way: the whole file's bitrate minus every\n  // other stream's. ffmpeg records no bitrate for the new video, and this way a\n  // track of unknown size counts in both files instead of in one.\n  const videoBps = (fileObj) => {\n    const probe = (fileObj && fileObj.ffProbeData) || {};\n    const streams = probe.streams || [];\n    const whole = num((probe.format || {}).bit_rate);\n    if (!whole) return null;\n    const video = streams.find((s) => s.codec_type === 'video'\n      && !(s.disposition && Number(s.disposition.attached_pic) === 1));\n    const tagBps = (s) => {\n      const tags = s.tags || {};\n      const key = 'BPS' in tags ? 'BPS' : Object.keys(tags).find((k) => /^BPS-[a-z]{2,3}$/i.test(k));\n      return key ? num(tags[key]) : null;\n    };\n    const plausible = (bps) => (bps > whole * 1.05 ? null : bps);\n    const others = streams.filter((s) => s !== video)\n      .map((s) => plausible(num(s.bit_rate)) ?? plausible(tagBps(s)))\n      .filter((v) => v !== null).reduce((a, b) => a + b, 0);\n    return whole > others ? whole - others : null;\n  };\n\n  const before = videoBps(args.originalLibraryFile);\n  const after = videoBps(args.inputFileObj);\n  if (before === null || after === null) {\n    args.jobLog('Size limit: could not work out the video bitrates - continuing, the new file is smaller.');\n    return go(1);\n  }\n  const ratio = after / before;\n  const said = `Size limit: AV1 video ~${Math.round(after / 1000)} kbps, ${Math.round(ratio * 100)}% of the source's `\n    + `~${Math.round(before / 1000)} kbps (limit ${MAX_RATIO * 100}%)`;\n  if (ratio > MAX_RATIO) {\n    args.jobLog(`${said} - not worth a second lossy generation, keeping the original.`);\n    return go(2);\n  }\n  args.jobLog(`${said} - ok.`);\n  return go(1);\n};\n"
+      }
+    },
+    {
+      "name": "Reset Flow Error",
+      "sourceRepo": "Community",
+      "pluginName": "resetFlowError",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "resetFlowErr",
+      "position": {
+        "x": 1136,
+        "y": 570
+      }
+    },
+    {
+      "name": "Commentary Tracks Last",
+      "sourceRepo": "Community",
+      "pluginName": "customFunction",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "extraAudioLast",
+      "position": {
+        "x": 720,
+        "y": 1053
+      },
+      "inputsDB": {
+        "code": "module.exports = async (args) => {\n  // Reorder Streams sorts audio by language, then by channel count. That puts an\n  // English commentary in front of a foreign film's own track, and a stereo\n  // commentary in front of a mono main track. \"Language Filter + Default Tracks\"\n  // marks commentary and audio description; here those tracks move behind the\n  // other audio. Everything else keeps its place.\n  const ff = args.variables.ffmpegCommand;\n  const isAudio = (s) => s.codec_type === 'audio';\n  const audio = ff.streams.filter(isAudio);\n  const sorted = [...audio.filter((s) => !s.extraAudio), ...audio.filter((s) => s.extraAudio)];\n  if (sorted.some((s, i) => s !== audio[i])) {\n    let next = 0;\n    ff.streams = ff.streams.map((s) => {\n      if (!isAudio(s)) return s;\n      next += 1;\n      return sorted[next - 1];\n    });\n    ff.shouldProcess = true;\n    args.jobLog(`Commentary and audio description moved last: audio order is now ${\n      sorted.filter((s) => !s.removed).map((s) => `#${s.index}`).join(', ')}.`);\n  }\n  return { outputFileObj: args.inputFileObj, outputNumber: 1, variables: args.variables };\n};\n"
+      }
+    },
+    {
+      "name": "Which Arr Next? (4K, HD, anime)",
+      "sourceRepo": "Community",
+      "pluginName": "customFunction",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "arrRoute",
+      "position": {
+        "x": 550,
+        "y": 1190
+      },
+      "inputsDB": {
+        "code": "module.exports = async (args) => {\n  // ====================== WHICH ARR TO ASK NEXT ======================\n  // The new file is in the library; the Sonarr or Radarr that manages it still\n  // has to hear about it. A film kept in HD and in 4K is known to both Radarrs\n  // under the same title, and the first one asked takes the file. Asked in a\n  // fixed order that was always the HD one: it refreshed itself, could give the\n  // 4K file its own pending name, and the 4K one never heard of the change. So a\n  // 4K file goes to the 4K pair first and an HD file to the HD pair, then to the\n  // other of the two, then to the anime pair. Sonarr comes first in each pair.\n  //\n  //   output 1 -> 4K Sonarr    output 2 -> HD Sonarr    output 3 -> anime Sonarr\n  //   output 4 -> \"Which Radarr?\": a Radarr is next, or nobody is left to ask\n  //\n  // Every arr that does not know the file or cannot be reached leads back here.\n  const PAIRS = {\n    uhd: [{ name: '4K Sonarr', host: 'sonarr_4k_host', output: 1 }, { name: '4K Radarr', host: 'radarr_4k_host', output: 4 }],\n    hd: [{ name: 'HD Sonarr', host: 'sonarr_host', output: 2 }, { name: 'HD Radarr', host: 'radarr_host', output: 4 }],\n    anime: [{ name: 'anime Sonarr', host: 'sonarr_anime_host', output: 3 }, { name: 'anime Radarr', host: 'radarr_anime_host', output: 4 }],\n  };\n  // ===================================================================\n  // An arr whose global variable is empty is not set up. That is fine, it is skipped.\n  const isSetUp = (name) => String(((args.userVariables || {}).global || {})[name] || '').trim() !== '';\n\n  if (!args.variables.user) { args.variables.user = {}; }\n  const user = args.variables.user;\n  if (!user.arrRoute) user.arrRoute = { asked: [], offline: false };\n  const state = user.arrRoute;\n\n  // The size of the original, by Radarr's own rule for what counts as 2160p.\n  const streams = (((args.originalLibraryFile || {}).ffProbeData) || {}).streams || [];\n  const video = streams.find((s) => s.codec_type === 'video'\n    && !(s.disposition && Number(s.disposition.attached_pic) === 1)) || {};\n  const is4k = Number(video.width) >= 3200 || Number(video.height) >= 2100;\n  const [own, other] = is4k ? ['uhd', 'hd'] : ['hd', 'uhd'];\n\n  const open = (pair) => PAIRS[pair].filter((arr) => isSetUp(arr.host) && !state.asked.includes(arr.host));\n  let next = open(own)[0];\n  if (!next && open(other).length) {\n    // The pair this file belongs to may be the one that could not be reached.\n    // The other one can know the same title, and must not claim the file then.\n    if (state.offline && state.asked.every((host) => PAIRS[own].some((arr) => arr.host === host))) {\n      open(other).forEach((arr) => state.asked.push(arr.host));\n      args.jobLog(`Arr update: not asking the ${is4k ? 'HD' : '4K'} arrs - they may know the same title, and an arr of this file's own pair could not be reached.`);\n    } else {\n      [next] = open(other);\n    }\n  }\n  if (!next) [next] = open('anime');\n\n  state.next = next || null;\n  if (next) {\n    state.asked.push(next.host);\n    args.jobLog(`Arr update: ${is4k ? '4K' : 'HD'} file (${video.width || '?'}x${video.height || '?'}) - asking the ${next.name}.`);\n  } else if (state.offline) {\n    args.jobLog('Arr update: an arr could not be reached and no other one knows this file. The new file is in place; the arr sees it on its next disk scan.');\n  } else if (state.asked.length) {\n    args.jobLog('Arr update: no arr knows this file - nothing to refresh.');\n  } else {\n    args.jobLog('Arr update: no Sonarr or Radarr is set up - nothing to refresh.');\n  }\n  return { outputFileObj: args.inputFileObj, outputNumber: next ? next.output : 4, variables: args.variables };\n};\n"
+      }
+    },
+    {
+      "name": "Which Radarr? (4K, HD, anime)",
+      "sourceRepo": "Community",
+      "pluginName": "customFunction",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "radarrRoute",
+      "position": {
+        "x": 800,
+        "y": 1190
+      },
+      "inputsDB": {
+        "code": "module.exports = async (args) => {\n  // Second half of \"Which Arr Next?\", which needs more ways out than one node has:\n  // leads to the Radarr picked there, or ends the flow.\n  //\n  //   output 1 -> 4K Radarr    output 2 -> HD Radarr    output 3 -> anime Radarr\n  //   output 4 -> nobody left to ask (not wired: the flow ends there)\n  const OUTPUT = { radarr_4k_host: 1, radarr_host: 2, radarr_anime_host: 3 };\n\n  const { next } = args.variables.user.arrRoute;\n  return { outputFileObj: args.inputFileObj, outputNumber: (next && OUTPUT[next.host]) || 4, variables: args.variables };\n};\n"
+      }
+    },
+    {
+      "name": "Arr Offline: Carry On",
+      "sourceRepo": "Community",
+      "pluginName": "customFunction",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "arrOffline",
+      "position": {
+        "x": 300,
+        "y": 1190
+      },
+      "inputsDB": {
+        "code": "module.exports = async (args) => {\n  // The arr that was just asked could not be reached: offline, wrong address or\n  // wrong key. The new file is already in the library, so that must not fail the\n  // job - the error is cleared and \"Which Arr Next?\" decides who else to ask.\n  args.variables.flowFailed = false;\n  const state = args.variables.user.arrRoute;\n  state.offline = true;\n  args.jobLog(`Arr update: the ${state.next.name} could not be reached (see the error above) - carrying on.`);\n  return { outputFileObj: args.inputFileObj, outputNumber: 1, variables: args.variables };\n};\n"
+      }
+    }
+  ],
+  "flowEdges": [
+    {
+      "source": "y4lqcdrho",
+      "sourceHandle": "1",
+      "target": "x4UqtuCK9",
+      "targetHandle": null,
+      "id": "c6kYE6bDM"
+    },
+    {
+      "source": "2mA1B19I3",
+      "sourceHandle": "1",
+      "target": "5sziHU00e",
+      "targetHandle": null,
+      "id": "XWXHFS4_s"
+    },
+    {
+      "source": "nvhiecc42",
+      "sourceHandle": "1",
+      "target": "2mA1B19I3",
+      "targetHandle": null,
+      "id": "6iDzYQozd"
+    },
+    {
+      "source": "6a0HyfVUa",
+      "sourceHandle": "1",
+      "target": "Fipyujmi9",
+      "targetHandle": null,
+      "id": "4GAVgfzgA"
+    },
+    {
+      "source": "Fipyujmi9",
+      "sourceHandle": "1",
+      "target": "Ez7vZw4ja",
+      "targetHandle": null,
+      "id": "LR0mTHtrM"
+    },
+    {
+      "source": "Fipyujmi9",
+      "sourceHandle": "2",
+      "target": "Ez7vZw4ja",
+      "targetHandle": null,
+      "id": "DWRVp6nZa"
+    },
+    {
+      "source": "Fipyujmi9",
+      "sourceHandle": "3",
+      "target": "Ez7vZw4ja",
+      "targetHandle": null,
+      "id": "igJdm3qBD"
+    },
+    {
+      "source": "Fipyujmi9",
+      "sourceHandle": "4",
+      "target": "Ez7vZw4ja",
+      "targetHandle": null,
+      "id": "tcChxEw8o"
+    },
+    {
+      "source": "Fipyujmi9",
+      "sourceHandle": "5",
+      "target": "_aMYfUDQM",
+      "targetHandle": null,
+      "id": "MovyLtpMU"
+    },
+    {
+      "source": "Fipyujmi9",
+      "sourceHandle": "6",
+      "target": "_aMYfUDQM",
+      "targetHandle": null,
+      "id": "yH9ED90Td"
+    },
+    {
+      "source": "Fipyujmi9",
+      "sourceHandle": "7",
+      "target": "_aMYfUDQM",
+      "targetHandle": null,
+      "id": "VHZmY87D7"
+    },
+    {
+      "source": "Fipyujmi9",
+      "sourceHandle": "8",
+      "target": "_aMYfUDQM",
+      "targetHandle": null,
+      "id": "K5QVM8owu"
+    },
+    {
+      "source": "Fipyujmi9",
+      "sourceHandle": "9",
+      "target": "_aMYfUDQM",
+      "targetHandle": null,
+      "id": "Iut1jR0ED"
+    },
+    {
+      "source": "abUXrdfpu",
+      "sourceHandle": "2",
+      "target": "wFa2GjtyQ",
+      "targetHandle": null,
+      "id": "Yav0IZ2Py"
+    },
+    {
+      "source": "abUXrdfpu",
+      "sourceHandle": "3",
+      "target": "wFa2GjtyQ",
+      "targetHandle": null,
+      "id": "p2APxw68t"
+    },
+    {
+      "source": "wFa2GjtyQ",
+      "sourceHandle": "1",
+      "target": "_72TLHxLc",
+      "targetHandle": null,
+      "id": "4NOFMhZge"
+    },
+    {
+      "source": "x4UqtuCK9",
+      "sourceHandle": "1",
+      "target": "_72TLHxLc",
+      "targetHandle": null,
+      "id": "cYx9lQfqo"
+    },
+    {
+      "source": "zC1lZM1AV",
+      "sourceHandle": "1",
+      "target": "UBobOKyag",
+      "targetHandle": null,
+      "id": "L6-s0NeUk"
+    },
+    {
+      "source": "l0b40YBa-",
+      "sourceHandle": "1",
+      "target": "7C0uwPJUI",
+      "targetHandle": null,
+      "id": "lJQcRiINa"
+    },
+    {
+      "source": "mNvrCpnHU",
+      "sourceHandle": "1",
+      "target": "-zbbFD_c8",
+      "targetHandle": null,
+      "id": "81Vs6ZoBB"
+    },
+    {
+      "source": "-zbbFD_c8",
+      "sourceHandle": "1",
+      "target": "t8fL-qwY0",
+      "targetHandle": null,
+      "id": "APnyMR8p0"
+    },
+    {
+      "source": "t8fL-qwY0",
+      "sourceHandle": "1",
+      "target": "5sziHU00e",
+      "targetHandle": null,
+      "id": "zzm7pJDoN"
+    },
+    {
+      "source": "V5MYnMd3a",
+      "sourceHandle": "1",
+      "target": "N8IIn5XWd",
+      "targetHandle": null,
+      "id": "DxgyE-DPW"
+    },
+    {
+      "source": "N8IIn5XWd",
+      "sourceHandle": "1",
+      "target": "5sziHU00e",
+      "targetHandle": null,
+      "id": "YH4WNhf-q"
+    },
+    {
+      "source": "Ez7vZw4ja",
+      "sourceHandle": "1",
+      "target": "BviieGXi5",
+      "targetHandle": null,
+      "id": "59yEckoux"
+    },
+    {
+      "source": "_aMYfUDQM",
+      "sourceHandle": "1",
+      "target": "BviieGXi5",
+      "targetHandle": null,
+      "id": "38gcpFeLF"
+    },
+    {
+      "source": "BviieGXi5",
+      "sourceHandle": "2",
+      "target": "7Dq5MXQVh",
+      "targetHandle": null,
+      "id": "bwnyPPEcb"
+    },
+    {
+      "source": "BviieGXi5",
+      "sourceHandle": "1",
+      "target": "xAeeT9e66",
+      "targetHandle": null,
+      "id": "J2EoHMnav"
+    },
+    {
+      "source": "xAeeT9e66",
+      "sourceHandle": "1",
+      "target": "l0b40YBa-",
+      "targetHandle": null,
+      "id": "1aksCFCbf"
+    },
+    {
+      "source": "7Dq5MXQVh",
+      "sourceHandle": "2",
+      "target": "v96H0BD4e",
+      "targetHandle": null,
+      "id": "zEMbAYvaM"
+    },
+    {
+      "source": "l0b40YBa-",
+      "sourceHandle": "2",
+      "target": "y3jB07izx",
+      "targetHandle": null,
+      "id": "WGYdsM9z2"
+    },
+    {
+      "source": "Np8IKYx6p",
+      "sourceHandle": "1",
+      "target": "mNvrCpnHU",
+      "targetHandle": null,
+      "id": "P4Nb_vllx"
+    },
+    {
+      "source": "7Dq5MXQVh",
+      "sourceHandle": "1",
+      "target": "DgGzWT4QT",
+      "targetHandle": null,
+      "id": "HiuXubAH0"
+    },
+    {
+      "source": "xAeeT9e66",
+      "sourceHandle": "2",
+      "target": "y3jB07izx",
+      "targetHandle": null,
+      "id": "Q-WWVs2kB"
+    },
+    {
+      "source": "y3jB07izx",
+      "sourceHandle": "1",
+      "target": "Np8IKYx6p",
+      "targetHandle": null,
+      "id": "hkWxejiEf"
+    },
+    {
+      "source": "74pgTlXsu",
+      "sourceHandle": "1",
+      "target": "Hy3PLTH5c",
+      "targetHandle": null,
+      "id": "toH6XhWoj"
+    },
+    {
+      "source": "Hy3PLTH5c",
+      "sourceHandle": "1",
+      "target": "zC1lZM1AV",
+      "targetHandle": null,
+      "id": "deZ7pSE8p"
+    },
+    {
+      "source": "UBobOKyag",
+      "sourceHandle": "1",
+      "target": "5sziHU00e",
+      "targetHandle": null,
+      "id": "iEcGDDvwa"
+    },
+    {
+      "source": "64aLTGDms",
+      "sourceHandle": "2",
+      "target": "abUXrdfpu",
+      "targetHandle": null,
+      "id": "yiOfAMhEW"
+    },
+    {
+      "source": "OBbLCZ8SO",
+      "sourceHandle": "1",
+      "target": "xrDfwVEve",
+      "targetHandle": null,
+      "id": "PjXbO-gyq"
+    },
+    {
+      "source": "xrDfwVEve",
+      "sourceHandle": "1",
+      "target": "64aLTGDms",
+      "targetHandle": null,
+      "id": "JhErr230W"
+    },
+    {
+      "source": "Zpb-Rq9dL",
+      "sourceHandle": "1",
+      "target": "aG5o49JhG",
+      "targetHandle": null,
+      "id": "Lnw0X03nD"
+    },
+    {
+      "source": "aG5o49JhG",
+      "sourceHandle": "1",
+      "target": "6a0HyfVUa",
+      "targetHandle": null,
+      "id": "e2TY_I21s"
+    },
+    {
+      "source": "DgGzWT4QT",
+      "sourceHandle": "1",
+      "target": "dW70GqibQ",
+      "targetHandle": null,
+      "id": "weroivJOZ"
+    },
+    {
+      "source": "dW70GqibQ",
+      "sourceHandle": "1",
+      "target": "V5MYnMd3a",
+      "targetHandle": null,
+      "id": "n7TmUa-Js"
+    },
+    {
+      "source": "OBbLCZ8SO",
+      "sourceHandle": "err1",
+      "target": "uhQU7A3rb",
+      "targetHandle": null,
+      "id": "jfaW1hI-G"
+    },
+    {
+      "source": "uhQU7A3rb",
+      "sourceHandle": "2",
+      "target": "zf2We8yim",
+      "targetHandle": null,
+      "id": "ysoXFTuwd"
+    },
+    {
+      "source": "_72TLHxLc",
+      "sourceHandle": "2",
+      "target": "nlAVmhQV3",
+      "targetHandle": null,
+      "id": "K3Rphc9c3"
+    },
+    {
+      "source": "QXYPbzS2g",
+      "sourceHandle": "1",
+      "target": "74pgTlXsu",
+      "targetHandle": null,
+      "id": "-TckCrIHr"
+    },
+    {
+      "source": "0oMvKlfhV",
+      "sourceHandle": "2",
+      "target": "arrRoute",
+      "targetHandle": null,
+      "id": "6ZQAAx5m2"
+    },
+    {
+      "source": "pW6AtTG9Z",
+      "sourceHandle": "2",
+      "target": "arrRoute",
+      "targetHandle": null,
+      "id": "pBLl_BzcB"
+    },
+    {
+      "source": "LuKKmvYKd",
+      "sourceHandle": "2",
+      "target": "arrRoute",
+      "targetHandle": null,
+      "id": "Y2FybPque"
+    },
+    {
+      "source": "J8bCPRhWN",
+      "sourceHandle": "2",
+      "target": "arrRoute",
+      "targetHandle": null,
+      "id": "u0Dto_GzP"
+    },
+    {
+      "source": "lBTE4LE4T",
+      "sourceHandle": "2",
+      "target": "arrRoute",
+      "targetHandle": null,
+      "id": "-Zx283FmU"
+    },
+    {
+      "source": "xG56Of7cp",
+      "sourceHandle": "1",
+      "target": "arrRoute",
+      "targetHandle": null,
+      "id": "neyiZwSXs"
+    },
+    {
+      "source": "mWfwn7c1Y",
+      "sourceHandle": "1",
+      "target": "post_mWfwn7c1Y",
+      "targetHandle": null,
+      "id": "e_post_mWfwn7c1Y"
+    },
+    {
+      "source": "PFem4h_U8",
+      "sourceHandle": "1",
+      "target": "post_PFem4h_U8",
+      "targetHandle": null,
+      "id": "e_post_PFem4h_U8"
+    },
+    {
+      "source": "bJ3J8GXIp",
+      "sourceHandle": "1",
+      "target": "post_bJ3J8GXIp",
+      "targetHandle": null,
+      "id": "e_post_bJ3J8GXIp"
+    },
+    {
+      "source": "ueAIVYad3",
+      "sourceHandle": "1",
+      "target": "post_ueAIVYad3",
+      "targetHandle": null,
+      "id": "e_post_ueAIVYad3"
+    },
+    {
+      "source": "Vkbzh8vu3",
+      "sourceHandle": "1",
+      "target": "post_Vkbzh8vu3",
+      "targetHandle": null,
+      "id": "e_post_Vkbzh8vu3"
+    },
+    {
+      "source": "Cab2KcFmD",
+      "sourceHandle": "1",
+      "target": "post_Cab2KcFmD",
+      "targetHandle": null,
+      "id": "e_post_Cab2KcFmD"
+    },
+    {
+      "source": "0oMvKlfhV",
+      "sourceHandle": "1",
+      "target": "mWfwn7c1Y",
+      "targetHandle": null,
+      "id": "7QR8gwwMm"
+    },
+    {
+      "source": "pW6AtTG9Z",
+      "sourceHandle": "1",
+      "target": "PFem4h_U8",
+      "targetHandle": null,
+      "id": "nBObKij6c"
+    },
+    {
+      "source": "LuKKmvYKd",
+      "sourceHandle": "1",
+      "target": "bJ3J8GXIp",
+      "targetHandle": null,
+      "id": "QvVzakYUd"
+    },
+    {
+      "source": "J8bCPRhWN",
+      "sourceHandle": "1",
+      "target": "ueAIVYad3",
+      "targetHandle": null,
+      "id": "hlu5CfAAb"
+    },
+    {
+      "source": "lBTE4LE4T",
+      "sourceHandle": "1",
+      "target": "Vkbzh8vu3",
+      "targetHandle": null,
+      "id": "whxatO_h5"
+    },
+    {
+      "source": "SqyTii4eN",
+      "sourceHandle": "1",
+      "target": "Cab2KcFmD",
+      "targetHandle": null,
+      "id": "QfuMihBiL"
+    },
+    {
+      "source": "_72TLHxLc",
+      "sourceHandle": "1",
+      "target": "needsLangFix",
+      "targetHandle": null,
+      "id": "eLangA6"
+    },
+    {
+      "source": "needsLangFix",
+      "sourceHandle": "2",
+      "target": "nlAVmhQV3",
+      "targetHandle": null,
+      "id": "eLangA8"
+    },
+    {
+      "source": "Qidd_674a",
+      "sourceHandle": "1",
+      "target": "beginCmdCpu",
+      "targetHandle": null,
+      "id": "eFixA1"
+    },
+    {
+      "source": "beginCmdCpu",
+      "sourceHandle": "1",
+      "target": "DgGzWT4QT",
+      "targetHandle": null,
+      "id": "eFixA2"
+    },
+    {
+      "source": "5sziHU00e",
+      "sourceHandle": "1",
+      "target": "langFilter",
+      "targetHandle": null,
+      "id": "eLang1"
+    },
+    {
+      "source": "langFilter",
+      "sourceHandle": "1",
+      "target": "JGSpkpZJZ",
+      "targetHandle": null,
+      "id": "eLang2"
+    },
+    {
+      "source": "JGSpkpZJZ",
+      "sourceHandle": "1",
+      "target": "extraAudioLast",
+      "targetHandle": null,
+      "id": "eLang3"
+    },
+    {
+      "source": "Np8IKYx6p",
+      "sourceHandle": "2",
+      "target": "notifyCpuFb",
+      "targetHandle": null,
+      "id": "eCpu1"
+    },
+    {
+      "source": "y3jB07izx",
+      "sourceHandle": "2",
+      "target": "notifyCpuFb",
+      "targetHandle": null,
+      "id": "eCpu2"
+    },
+    {
+      "source": "x4UqtuCK9",
+      "sourceHandle": "2",
+      "target": "bitrateGate",
+      "targetHandle": null,
+      "id": "eGate1"
+    },
+    {
+      "source": "bitrateGate",
+      "sourceHandle": "1",
+      "target": "Zpb-Rq9dL",
+      "targetHandle": null,
+      "id": "eGate2"
+    },
+    {
+      "source": "abUXrdfpu",
+      "sourceHandle": "1",
+      "target": "sizeLimit",
+      "targetHandle": null,
+      "id": "eQS1"
+    },
+    {
+      "source": "64aLTGDms",
+      "sourceHandle": "1",
+      "target": "qualityScore",
+      "targetHandle": null,
+      "id": "eQS2"
+    },
+    {
+      "source": "qualityScore",
+      "sourceHandle": "1",
+      "target": "xG56Of7cp",
+      "targetHandle": null,
+      "id": "eQS3"
+    },
+    {
+      "source": "uhQU7A3rb",
+      "sourceHandle": "1",
+      "target": "notifyCpuFb",
+      "targetHandle": null,
+      "id": "eNfb1"
+    },
+    {
+      "source": "notifyCpuFb",
+      "sourceHandle": "1",
+      "target": "resetFlowErr",
+      "targetHandle": null,
+      "id": "eNfb2"
+    },
+    {
+      "source": "qualityScore",
+      "sourceHandle": "2",
+      "target": "wFa2GjtyQ",
+      "targetHandle": null,
+      "id": "eQG1"
+    },
+    {
+      "source": "bitrateGate",
+      "sourceHandle": "2",
+      "target": "dvConvert",
+      "targetHandle": null,
+      "id": "eDv1"
+    },
+    {
+      "source": "dvConvert",
+      "sourceHandle": "1",
+      "target": "_72TLHxLc",
+      "targetHandle": null,
+      "id": "eDv2"
+    },
+    {
+      "source": "dvConvert",
+      "sourceHandle": "2",
+      "target": "needsLangFixDv",
+      "targetHandle": null,
+      "id": "eDv3"
+    },
+    {
+      "source": "needsLangFixDv",
+      "sourceHandle": "1",
+      "target": "QXYPbzS2g",
+      "targetHandle": null,
+      "id": "eDv4"
+    },
+    {
+      "source": "needsLangFixDv",
+      "sourceHandle": "2",
+      "target": "xG56Of7cp",
+      "targetHandle": null,
+      "id": "eDv5"
+    },
+    {
+      "source": "7C0uwPJUI",
+      "sourceHandle": "1",
+      "target": "adaptiveQual",
+      "targetHandle": null,
+      "id": "eAq1"
+    },
+    {
+      "source": "adaptiveQual",
+      "sourceHandle": "1",
+      "target": "nvhiecc42",
+      "targetHandle": null,
+      "id": "eAq2"
+    },
+    {
+      "source": "adaptiveQual",
+      "sourceHandle": "2",
+      "target": "_72TLHxLc",
+      "targetHandle": null,
+      "id": "eAq3"
+    },
+    {
+      "source": "sizeLimit",
+      "sourceHandle": "1",
+      "target": "qualityScore",
+      "targetHandle": null,
+      "id": "eV195n1"
+    },
+    {
+      "source": "sizeLimit",
+      "sourceHandle": "2",
+      "target": "wFa2GjtyQ",
+      "targetHandle": null,
+      "id": "eV195n2"
+    },
+    {
+      "source": "resetFlowErr",
+      "sourceHandle": "1",
+      "target": "Qidd_674a",
+      "targetHandle": null,
+      "id": "eV195n3"
+    },
+    {
+      "source": "extraAudioLast",
+      "sourceHandle": "1",
+      "target": "OBbLCZ8SO",
+      "targetHandle": null,
+      "id": "eV195n4"
+    },
+    {
+      "source": "arrRoute",
+      "sourceHandle": "1",
+      "target": "LuKKmvYKd",
+      "targetHandle": null,
+      "id": "eV195n5"
+    },
+    {
+      "source": "arrRoute",
+      "sourceHandle": "2",
+      "target": "0oMvKlfhV",
+      "targetHandle": null,
+      "id": "eV195n6"
+    },
+    {
+      "source": "arrRoute",
+      "sourceHandle": "3",
+      "target": "lBTE4LE4T",
+      "targetHandle": null,
+      "id": "eV195n7"
+    },
+    {
+      "source": "arrRoute",
+      "sourceHandle": "4",
+      "target": "radarrRoute",
+      "targetHandle": null,
+      "id": "eV195n8"
+    },
+    {
+      "source": "radarrRoute",
+      "sourceHandle": "1",
+      "target": "J8bCPRhWN",
+      "targetHandle": null,
+      "id": "eV195n9"
+    },
+    {
+      "source": "radarrRoute",
+      "sourceHandle": "2",
+      "target": "pW6AtTG9Z",
+      "targetHandle": null,
+      "id": "eV195n10"
+    },
+    {
+      "source": "radarrRoute",
+      "sourceHandle": "3",
+      "target": "SqyTii4eN",
+      "targetHandle": null,
+      "id": "eV195n11"
+    },
+    {
+      "source": "SqyTii4eN",
+      "sourceHandle": "2",
+      "target": "arrRoute",
+      "targetHandle": null,
+      "id": "eV195n12"
+    },
+    {
+      "source": "LuKKmvYKd",
+      "sourceHandle": "err1",
+      "target": "arrOffline",
+      "targetHandle": null,
+      "id": "eV195n13"
+    },
+    {
+      "source": "0oMvKlfhV",
+      "sourceHandle": "err1",
+      "target": "arrOffline",
+      "targetHandle": null,
+      "id": "eV195n14"
+    },
+    {
+      "source": "lBTE4LE4T",
+      "sourceHandle": "err1",
+      "target": "arrOffline",
+      "targetHandle": null,
+      "id": "eV195n15"
+    },
+    {
+      "source": "J8bCPRhWN",
+      "sourceHandle": "err1",
+      "target": "arrOffline",
+      "targetHandle": null,
+      "id": "eV195n16"
+    },
+    {
+      "source": "pW6AtTG9Z",
+      "sourceHandle": "err1",
+      "target": "arrOffline",
+      "targetHandle": null,
+      "id": "eV195n17"
+    },
+    {
+      "source": "SqyTii4eN",
+      "sourceHandle": "err1",
+      "target": "arrOffline",
+      "targetHandle": null,
+      "id": "eV195n18"
+    },
+    {
+      "source": "arrOffline",
+      "sourceHandle": "1",
+      "target": "arrRoute",
+      "targetHandle": null,
+      "id": "eV195n19"
+    }
+  ]
+}
