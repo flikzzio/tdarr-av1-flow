@@ -67,7 +67,7 @@ corrected in place. No track is removed and nothing is rewritten.</sub>
 
 ### You need
 
-| | |
+| What | Notes |
 | --- | --- |
 | **Tdarr in Docker** | With a normal (mapped) node. Its images already have the right ffmpeg and MKVToolNix |
 | **An AV1 encoder** | Intel Arc or Core Ultra, or NVIDIA RTX 40 and newer. A CPU works too, but slowly |
@@ -119,17 +119,18 @@ Open [`av1-flow.json`](av1-flow.json) and copy it with the **Copy raw file** but
 Go to **Tools → Global Variables** in Tdarr and add the ones you use. All of them are optional, and an app without a host
 is skipped.
 
-| Variables | For | Example of a host |
-| --- | --- | --- |
-| `radarr_host`, `radarr_api_key` | Radarr | `http://radarr:7878` |
-| `sonarr_host`, `sonarr_api_key` | Sonarr | `http://sonarr:8989` |
-| `radarr_4k_host`, `radarr_4k_api_key` | A second Radarr for 4K | |
-| `sonarr_4k_host`, `sonarr_4k_api_key` | A second Sonarr for 4K | |
-| `radarr_anime_host`, `radarr_anime_api_key` | A separate Radarr for anime | |
-| `sonarr_anime_host`, `sonarr_anime_api_key` | A separate Sonarr for anime | |
-| `discord_webhook` | Messages about problems and Dolby Vision conversions | |
+| Variables | For |
+| --- | --- |
+| `radarr_host`, `radarr_api_key` | Radarr |
+| `sonarr_host`, `sonarr_api_key` | Sonarr |
+| `radarr_4k_host`, `radarr_4k_api_key` | A second Radarr for 4K |
+| `sonarr_4k_host`, `sonarr_4k_api_key` | A second Sonarr for 4K |
+| `radarr_anime_host`, `radarr_anime_api_key` | A separate Radarr for anime |
+| `sonarr_anime_host`, `sonarr_anime_api_key` | A separate Sonarr for anime |
+| `discord_webhook` | Messages about problems and Dolby Vision conversions |
 
-The API key is in Sonarr and Radarr under **Settings → General**.
+A host is the full address, for example `http://radarr:7878`. The API key is in Sonarr and Radarr under
+**Settings → General**.
 
 ### 4. Turn it on
 
