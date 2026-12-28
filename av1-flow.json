@@ -1,7 +1,7 @@
 {
   "_id": "b0ijU7EKH",
-  "name": "AV1 ffmpeg (v19.5 - adaptive quality, target 82, 8-frame gate, no rewrite unless transcoded)",
-  "description": "AV1 ffmpeg (v19.5 - adaptive quality, target 82, 8-frame gate, no rewrite unless transcoded)",
+  "name": "AV1 ffmpeg (v19.5.1 - adaptive quality, target 82, 8-frame gate, no rewrite unless transcoded)",
+  "description": "AV1 ffmpeg (v19.5.1 - adaptive quality, target 82, 8-frame gate, no rewrite unless transcoded)",
   "tags": "",
   "flowPlugins": [
     {
@@ -16,8 +16,8 @@
       "fpEnabled": true,
       "id": "QXYPbzS2g",
       "position": {
-        "x": 394.62377453887166,
-        "y": 283.44090810897274
+        "x": -75,
+        "y": 350
       }
     },
     {
@@ -28,8 +28,8 @@
       "fpEnabled": true,
       "id": "Qidd_674a",
       "position": {
-        "x": 1135.78846116852,
-        "y": 634.5943095369059
+        "x": 1270,
+        "y": 474
       }
     },
     {
@@ -44,8 +44,8 @@
       "fpEnabled": true,
       "id": "uhQU7A3rb",
       "position": {
-        "x": 1134.0062533497226,
-        "y": 995.104998071212
+        "x": 1485,
+        "y": 744
       }
     },
     {
@@ -60,8 +60,8 @@
       "fpEnabled": true,
       "id": "dW70GqibQ",
       "position": {
-        "x": 1323.3543538993467,
-        "y": 634.6842503932891
+        "x": 1500,
+        "y": 396
       }
     },
     {
@@ -76,8 +76,8 @@
       "fpEnabled": true,
       "id": "aG5o49JhG",
       "position": {
-        "x": 844.6138294034108,
-        "y": 98.4449966646622
+        "x": 490,
+        "y": 244
       }
     },
     {
@@ -92,8 +92,8 @@
       "fpEnabled": true,
       "id": "xrDfwVEve",
       "position": {
-        "x": 75.87971399477186,
-        "y": 398.4372615593037
+        "x": -50,
+        "y": 1000
       }
     },
     {
@@ -108,8 +108,8 @@
       "fpEnabled": true,
       "id": "64aLTGDms",
       "position": {
-        "x": 76.21960076551096,
-        "y": 445.1209449344657
+        "x": -50,
+        "y": 1050
       }
     },
     {
@@ -124,8 +124,8 @@
       "fpEnabled": true,
       "id": "Hy3PLTH5c",
       "position": {
-        "x": 381.31815859918265,
-        "y": 775.9530860304438
+        "x": -75,
+        "y": 462
       }
     },
     {
@@ -140,8 +140,8 @@
       "fpEnabled": true,
       "id": "Zpb-Rq9dL",
       "position": {
-        "x": 844.2014928550685,
-        "y": 50
+        "x": 490,
+        "y": 194
       }
     },
     {
@@ -156,8 +156,8 @@
       "fpEnabled": true,
       "id": "y3jB07izx",
       "position": {
-        "x": 931.847749926558,
-        "y": 489.90213251035925
+        "x": 1170,
+        "y": 198
       }
     },
     {
@@ -172,8 +172,8 @@
       "fpEnabled": true,
       "id": "xAeeT9e66",
       "position": {
-        "x": 693.9356397024193,
-        "y": 474.29675982817025
+        "x": 960,
+        "y": 66
       }
     },
     {
@@ -188,8 +188,8 @@
       "fpEnabled": true,
       "id": "7Dq5MXQVh",
       "position": {
-        "x": 1345.2504796460798,
-        "y": 401.36701510989417
+        "x": 1525,
+        "y": 66
       }
     },
     {
@@ -204,8 +204,8 @@
       "fpEnabled": true,
       "id": "N8IIn5XWd",
       "position": {
-        "x": 1321.952252946021,
-        "y": 785.9513369192991
+        "x": 1500,
+        "y": 536
       }
     },
     {
@@ -227,8 +227,8 @@
       "fpEnabled": true,
       "id": "V5MYnMd3a",
       "position": {
-        "x": 1321.6684366959998,
-        "y": 693.4977466415759
+        "x": 1500,
+        "y": 474
       }
     },
     {
@@ -239,8 +239,8 @@
       "fpEnabled": true,
       "id": "DgGzWT4QT",
       "position": {
-        "x": 1323.4802138937143,
-        "y": 581.5425251938423
+        "x": 1500,
+        "y": 330
       }
     },
     {
@@ -255,8 +255,8 @@
       "fpEnabled": true,
       "id": "t8fL-qwY0",
       "position": {
-        "x": 932.1414272957747,
-        "y": 788.6291236177287
+        "x": 1070,
+        "y": 536
       }
     },
     {
@@ -278,8 +278,8 @@
       "fpEnabled": true,
       "id": "-zbbFD_c8",
       "position": {
-        "x": 931.5374381345564,
-        "y": 700.5893084412932
+        "x": 1070,
+        "y": 474
       }
     },
     {
@@ -290,8 +290,8 @@
       "fpEnabled": true,
       "id": "mNvrCpnHU",
       "position": {
-        "x": 930.3305501450056,
-        "y": 633.2140176453692
+        "x": 1070,
+        "y": 330
       }
     },
     {
@@ -305,8 +305,8 @@
       "fpEnabled": true,
       "id": "l0b40YBa-",
       "position": {
-        "x": 694.6719343254176,
-        "y": 534.681554684126
+        "x": 850,
+        "y": 132
       }
     },
     {
@@ -321,8 +321,8 @@
       "fpEnabled": true,
       "id": "2mA1B19I3",
       "position": {
-        "x": 692.7891391485286,
-        "y": 789.8235903638033
+        "x": 850,
+        "y": 536
       }
     },
     {
@@ -333,8 +333,8 @@
       "fpEnabled": true,
       "id": "y4lqcdrho",
       "position": {
-        "x": 517.055767274723,
-        "y": 52.19984524552001
+        "x": 335,
+        "y": 0
       }
     },
     {
@@ -348,8 +348,8 @@
       "fpEnabled": true,
       "id": "x4UqtuCK9",
       "position": {
-        "x": 473.8552053142092,
-        "y": 125.73150676541132
+        "x": 335,
+        "y": 50
       }
     },
     {
@@ -360,8 +360,8 @@
       "fpEnabled": true,
       "id": "6a0HyfVUa",
       "position": {
-        "x": 843.4818086267804,
-        "y": 143.6664003991113
+        "x": 490,
+        "y": 294
       }
     },
     {
@@ -372,8 +372,8 @@
       "fpEnabled": true,
       "id": "OBbLCZ8SO",
       "position": {
-        "x": 933.1,
-        "y": 1083
+        "x": 1070,
+        "y": 920
       }
     },
     {
@@ -395,8 +395,8 @@
       "fpEnabled": true,
       "id": "nvhiecc42",
       "position": {
-        "x": 694.1684699396656,
-        "y": 693.9115217428633
+        "x": 850,
+        "y": 474
       }
     },
     {
@@ -410,8 +410,8 @@
       "fpEnabled": true,
       "id": "5sziHU00e",
       "position": {
-        "x": 932.5036871675352,
-        "y": 903.4005444581188
+        "x": 1070,
+        "y": 652
       }
     },
     {
@@ -422,8 +422,8 @@
       "fpEnabled": true,
       "id": "xG56Of7cp",
       "position": {
-        "x": 50,
-        "y": 595.1448902049323
+        "x": 605,
+        "y": 1010
       }
     },
     {
@@ -434,8 +434,8 @@
       "fpEnabled": true,
       "id": "Fipyujmi9",
       "position": {
-        "x": 844.5743844253076,
-        "y": 219.187509969448
+        "x": 490,
+        "y": 356
       }
     },
     {
@@ -449,8 +449,8 @@
       "fpEnabled": true,
       "id": "JGSpkpZJZ",
       "position": {
-        "x": 933.1,
-        "y": 1023
+        "x": 1070,
+        "y": 792
       }
     },
     {
@@ -461,8 +461,8 @@
       "fpEnabled": true,
       "id": "abUXrdfpu",
       "position": {
-        "x": 179.24419080755098,
-        "y": 519.4106417753279
+        "x": 125,
+        "y": 1116
       }
     },
     {
@@ -473,8 +473,8 @@
       "fpEnabled": true,
       "id": "nlAVmhQV3",
       "position": {
-        "x": 229.6,
-        "y": 330
+        "x": 335,
+        "y": 880
       }
     },
     {
@@ -488,8 +488,8 @@
       "fpEnabled": true,
       "id": "Ez7vZw4ja",
       "position": {
-        "x": 691.4198034438633,
-        "y": 308.07525448022534
+        "x": 405,
+        "y": 430
       }
     },
     {
@@ -503,8 +503,8 @@
       "fpEnabled": true,
       "id": "_aMYfUDQM",
       "position": {
-        "x": 1067.797919876648,
-        "y": 300.8702919263684
+        "x": 575,
+        "y": 430
       }
     },
     {
@@ -515,8 +515,8 @@
       "fpEnabled": true,
       "id": "wFa2GjtyQ",
       "position": {
-        "x": 277.8433932666465,
-        "y": 595.0842364532814
+        "x": 125,
+        "y": 1390
       }
     },
     {
@@ -527,8 +527,8 @@
       "fpEnabled": true,
       "id": "zC1lZM1AV",
       "position": {
-        "x": 381.3587701798759,
-        "y": 838.7111463672404
+        "x": -75,
+        "y": 512
       }
     },
     {
@@ -539,8 +539,8 @@
       "fpEnabled": true,
       "id": "74pgTlXsu",
       "position": {
-        "x": 382.3117436193297,
-        "y": 705.9437160476708
+        "x": -75,
+        "y": 400
       }
     },
     {
@@ -554,8 +554,8 @@
       "fpEnabled": true,
       "id": "_72TLHxLc",
       "position": {
-        "x": 315.04719603442123,
-        "y": 197.5843808868269
+        "x": 310,
+        "y": 744
       }
     },
     {
@@ -569,8 +569,8 @@
       "fpEnabled": true,
       "id": "UBobOKyag",
       "position": {
-        "x": 380.8610946650553,
-        "y": 913.7297253798546
+        "x": -75,
+        "y": 574
       }
     },
     {
@@ -584,8 +584,8 @@
       "fpEnabled": true,
       "id": "Np8IKYx6p",
       "position": {
-        "x": 930.300999893204,
-        "y": 549.7484340725308
+        "x": 1070,
+        "y": 264
       }
     },
     {
@@ -596,8 +596,8 @@
       "fpEnabled": true,
       "id": "7C0uwPJUI",
       "position": {
-        "x": 693.6727287438341,
-        "y": 635.4084843914435
+        "x": 850,
+        "y": 330
       }
     },
     {
@@ -612,8 +612,8 @@
       "fpEnabled": true,
       "id": "BviieGXi5",
       "position": {
-        "x": 691.2472682113482,
-        "y": 397.7857736061873
+        "x": 985,
+        "y": 0
       }
     },
     {
@@ -624,8 +624,8 @@
       "fpEnabled": true,
       "id": "v96H0BD4e",
       "position": {
-        "x": 1413.4242011159818,
-        "y": 493.2873053598437
+        "x": 1600,
+        "y": 132
       }
     },
     {
@@ -636,8 +636,8 @@
       "fpEnabled": true,
       "id": "zf2We8yim",
       "position": {
-        "x": 1159.2601638546048,
-        "y": 1108.0653713287213
+        "x": 1510,
+        "y": 812
       }
     },
     {
@@ -653,8 +653,8 @@
       "fpEnabled": true,
       "id": "Cab2KcFmD",
       "position": {
-        "x": 1296,
-        "y": 1368
+        "x": 1635,
+        "y": 1392
       }
     },
     {
@@ -670,8 +670,8 @@
       "fpEnabled": true,
       "id": "SqyTii4eN",
       "position": {
-        "x": 1300,
-        "y": 1288.0653713287213
+        "x": 1635,
+        "y": 1304
       }
     },
     {
@@ -687,8 +687,8 @@
       "fpEnabled": true,
       "id": "Vkbzh8vu3",
       "position": {
-        "x": 1044,
-        "y": 1368
+        "x": 730,
+        "y": 1508
       }
     },
     {
@@ -704,8 +704,8 @@
       "fpEnabled": true,
       "id": "ueAIVYad3",
       "position": {
-        "x": 792,
-        "y": 1368
+        "x": 1160,
+        "y": 1508
       }
     },
     {
@@ -721,8 +721,8 @@
       "fpEnabled": true,
       "id": "bJ3J8GXIp",
       "position": {
-        "x": 552,
-        "y": 1368
+        "x": 340,
+        "y": 1392
       }
     },
     {
@@ -738,8 +738,8 @@
       "fpEnabled": true,
       "id": "PFem4h_U8",
       "position": {
-        "x": 300,
-        "y": 1368
+        "x": 1445,
+        "y": 1450
       }
     },
     {
@@ -755,8 +755,8 @@
       "fpEnabled": true,
       "id": "mWfwn7c1Y",
       "position": {
-        "x": 48,
-        "y": 1368
+        "x": 530,
+        "y": 1450
       }
     },
     {
@@ -772,8 +772,8 @@
       "fpEnabled": true,
       "id": "lBTE4LE4T",
       "position": {
-        "x": 1050,
-        "y": 1288.0653713287213
+        "x": 730,
+        "y": 1420
       }
     },
     {
@@ -789,8 +789,8 @@
       "fpEnabled": true,
       "id": "J8bCPRhWN",
       "position": {
-        "x": 800,
-        "y": 1288.0653713287213
+        "x": 1160,
+        "y": 1420
       }
     },
     {
@@ -806,8 +806,8 @@
       "fpEnabled": true,
       "id": "LuKKmvYKd",
       "position": {
-        "x": 550,
-        "y": 1288.0653713287213
+        "x": 340,
+        "y": 1304
       }
     },
     {
@@ -823,8 +823,8 @@
       "fpEnabled": true,
       "id": "pW6AtTG9Z",
       "position": {
-        "x": 300,
-        "y": 1284
+        "x": 1445,
+        "y": 1362
       }
     },
     {
@@ -840,8 +840,8 @@
       "fpEnabled": true,
       "id": "0oMvKlfhV",
       "position": {
-        "x": 50,
-        "y": 1288.0653713287213
+        "x": 530,
+        "y": 1362
       }
     },
     {
@@ -857,8 +857,8 @@
       "fpEnabled": true,
       "id": "post_mWfwn7c1Y",
       "position": {
-        "x": 48,
-        "y": 1440
+        "x": 530,
+        "y": 1528
       }
     },
     {
@@ -874,8 +874,8 @@
       "fpEnabled": true,
       "id": "post_PFem4h_U8",
       "position": {
-        "x": 300,
-        "y": 1440
+        "x": 1445,
+        "y": 1528
       }
     },
     {
@@ -891,8 +891,8 @@
       "fpEnabled": true,
       "id": "post_bJ3J8GXIp",
       "position": {
-        "x": 552,
-        "y": 1440
+        "x": 340,
+        "y": 1470
       }
     },
     {
@@ -908,8 +908,8 @@
       "fpEnabled": true,
       "id": "post_ueAIVYad3",
       "position": {
-        "x": 792,
-        "y": 1452
+        "x": 1160,
+        "y": 1586
       }
     },
     {
@@ -925,8 +925,8 @@
       "fpEnabled": true,
       "id": "post_Vkbzh8vu3",
       "position": {
-        "x": 1044,
-        "y": 1452
+        "x": 730,
+        "y": 1586
       }
     },
     {
@@ -942,8 +942,8 @@
       "fpEnabled": true,
       "id": "post_Cab2KcFmD",
       "position": {
-        "x": 1296,
-        "y": 1452
+        "x": 1635,
+        "y": 1470
       }
     },
     {
@@ -957,8 +957,8 @@
       "fpEnabled": true,
       "id": "needsLangFix",
       "position": {
-        "x": 215,
-        "y": 240
+        "x": 425,
+        "y": 812
       }
     },
     {
@@ -969,8 +969,8 @@
       "fpEnabled": true,
       "id": "beginCmdCpu",
       "position": {
-        "x": 1135.8,
-        "y": 700
+        "x": 1270,
+        "y": 536
       }
     },
     {
@@ -984,8 +984,8 @@
       "fpEnabled": true,
       "id": "langFilter",
       "position": {
-        "x": 932.5,
-        "y": 963
+        "x": 1070,
+        "y": 714
       }
     },
     {
@@ -999,8 +999,8 @@
       "fpEnabled": true,
       "id": "bitrateGate",
       "position": {
-        "x": 700,
-        "y": 500
+        "x": 535,
+        "y": 116
       }
     },
     {
@@ -1014,8 +1014,8 @@
       "fpEnabled": true,
       "id": "qualityScore",
       "position": {
-        "x": 300,
-        "y": 620
+        "x": -75,
+        "y": 1260
       }
     },
     {
@@ -1029,8 +1029,8 @@
       "fpEnabled": true,
       "id": "notifyCpuFb",
       "position": {
-        "x": 1300,
-        "y": 560
+        "x": 1270,
+        "y": 330
       }
     },
     {
@@ -1044,8 +1044,8 @@
       "fpEnabled": true,
       "id": "dvConvert",
       "position": {
-        "x": 520,
-        "y": 380
+        "x": 170,
+        "y": 194
       }
     },
     {
@@ -1059,8 +1059,8 @@
       "fpEnabled": true,
       "id": "needsLangFixDv",
       "position": {
-        "x": 120,
-        "y": 430
+        "x": 30,
+        "y": 272
       }
     },
     {
@@ -1074,8 +1074,8 @@
       "fpEnabled": true,
       "id": "adaptiveQual",
       "position": {
-        "x": 733.6727287438341,
-        "y": 695.4084843914435
+        "x": 955,
+        "y": 396
       }
     },
     {
@@ -1086,8 +1086,8 @@
       "fpEnabled": true,
       "id": "sizeLimit",
       "position": {
-        "x": 430,
-        "y": 560
+        "x": 35,
+        "y": 1182
       },
       "inputsDB": {
         "code": "module.exports = async (args) => {\n  // ========================== SMALL ENOUGH? ==========================\n  // Adaptive Quality only encodes when the AV1 video comes out at 75% of the\n  // source video or less. It runs on Intel QSV alone, so NVENC, CPU and\n  // fixed-quality encodes just had to be smaller by a hair to replace the\n  // original: a second lossy generation for next to nothing. They get the same\n  // limit here.\n  //\n  //   output 1 -> small enough, or no way to tell: on to the quality gate\n  //   output 2 -> not worth it: keep the original\n  const MAX_RATIO = 0.75;  // same as in Adaptive Quality\n  // ===================================================================\n\n  const user = args.variables.user || {};\n  const go = (outputNumber) => ({ outputFileObj: args.inputFileObj, outputNumber, variables: args.variables });\n  // A search that was followed by a CPU fallback says nothing about the CPU encode.\n  if (user.adaptiveQual && !user.cpuFallbackUsed) {\n    args.jobLog('Size limit: already checked by Adaptive Quality.');\n    return go(1);\n  }\n\n  const num = (v) => {\n    const n = Number(v);\n    return (v !== undefined && v !== null && v !== '' && Number.isFinite(n)) ? n : null;\n  };\n  // Both files are measured the same way: the whole file's bitrate minus every\n  // other stream's. ffmpeg records no bitrate for the new video, and this way a\n  // track of unknown size counts in both files instead of in one.\n  const videoBps = (fileObj) => {\n    const probe = (fileObj && fileObj.ffProbeData) || {};\n    const streams = probe.streams || [];\n    const whole = num((probe.format || {}).bit_rate);\n    if (!whole) return null;\n    const video = streams.find((s) => s.codec_type === 'video'\n      && !(s.disposition && Number(s.disposition.attached_pic) === 1));\n    const tagBps = (s) => {\n      const tags = s.tags || {};\n      const key = 'BPS' in tags ? 'BPS' : Object.keys(tags).find((k) => /^BPS-[a-z]{2,3}$/i.test(k));\n      return key ? num(tags[key]) : null;\n    };\n    const plausible = (bps) => (bps > whole * 1.05 ? null : bps);\n    const others = streams.filter((s) => s !== video)\n      .map((s) => plausible(num(s.bit_rate)) ?? plausible(tagBps(s)))\n      .filter((v) => v !== null).reduce((a, b) => a + b, 0);\n    return whole > others ? whole - others : null;\n  };\n\n  const before = videoBps(args.originalLibraryFile);\n  const after = videoBps(args.inputFileObj);\n  if (before === null || after === null) {\n    args.jobLog('Size limit: could not work out the video bitrates - continuing, the new file is smaller.');\n    return go(1);\n  }\n  const ratio = after / before;\n  const said = `Size limit: AV1 video ~${Math.round(after / 1000)} kbps, ${Math.round(ratio * 100)}% of the source's `\n    + `~${Math.round(before / 1000)} kbps (limit ${MAX_RATIO * 100}%)`;\n  if (ratio > MAX_RATIO) {\n    args.jobLog(`${said} - not worth a second lossy generation, keeping the original.`);\n    return go(2);\n  }\n  args.jobLog(`${said} - ok.`);\n  return go(1);\n};\n"
@@ -1101,8 +1101,8 @@
       "fpEnabled": true,
       "id": "resetFlowErr",
       "position": {
-        "x": 1136,
-        "y": 570
+        "x": 1270,
+        "y": 396
       }
     },
     {
@@ -1113,8 +1113,8 @@
       "fpEnabled": true,
       "id": "extraAudioLast",
       "position": {
-        "x": 720,
-        "y": 1053
+        "x": 1070,
+        "y": 854
       },
       "inputsDB": {
         "code": "module.exports = async (args) => {\n  // Reorder Streams sorts audio by language, then by channel count. That puts an\n  // English commentary in front of a foreign film's own track, and a stereo\n  // commentary in front of a mono main track. \"Language Filter + Default Tracks\"\n  // marks commentary and audio description; here those tracks move behind the\n  // other audio. Everything else keeps its place.\n  const ff = args.variables.ffmpegCommand;\n  const isAudio = (s) => s.codec_type === 'audio';\n  const audio = ff.streams.filter(isAudio);\n  const sorted = [...audio.filter((s) => !s.extraAudio), ...audio.filter((s) => s.extraAudio)];\n  if (sorted.some((s, i) => s !== audio[i])) {\n    let next = 0;\n    ff.streams = ff.streams.map((s) => {\n      if (!isAudio(s)) return s;\n      next += 1;\n      return sorted[next - 1];\n    });\n    ff.shouldProcess = true;\n    args.jobLog(`Commentary and audio description moved last: audio order is now ${\n      sorted.filter((s) => !s.removed).map((s) => `#${s.index}`).join(', ')}.`);\n  }\n  return { outputFileObj: args.inputFileObj, outputNumber: 1, variables: args.variables };\n};\n"
@@ -1128,8 +1128,8 @@
       "fpEnabled": true,
       "id": "arrRoute",
       "position": {
-        "x": 550,
-        "y": 1190
+        "x": 945,
+        "y": 1138
       },
       "inputsDB": {
         "code": "module.exports = async (args) => {\n  // ====================== WHICH ARR TO ASK NEXT ======================\n  // The new file is in the library; the Sonarr or Radarr that manages it still\n  // has to hear about it. A film kept in HD and in 4K is known to both Radarrs\n  // under the same title, and the first one asked takes the file. Asked in a\n  // fixed order that was always the HD one: it refreshed itself, could give the\n  // 4K file its own pending name, and the 4K one never heard of the change. So a\n  // 4K file goes to the 4K pair first and an HD file to the HD pair, then to the\n  // other of the two, then to the anime pair. Sonarr comes first in each pair.\n  //\n  //   output 1 -> 4K Sonarr    output 2 -> HD Sonarr    output 3 -> anime Sonarr\n  //   output 4 -> \"Which Radarr?\": a Radarr is next, or nobody is left to ask\n  //\n  // Every arr that does not know the file or cannot be reached leads back here.\n  const PAIRS = {\n    uhd: [{ name: '4K Sonarr', host: 'sonarr_4k_host', output: 1 }, { name: '4K Radarr', host: 'radarr_4k_host', output: 4 }],\n    hd: [{ name: 'HD Sonarr', host: 'sonarr_host', output: 2 }, { name: 'HD Radarr', host: 'radarr_host', output: 4 }],\n    anime: [{ name: 'anime Sonarr', host: 'sonarr_anime_host', output: 3 }, { name: 'anime Radarr', host: 'radarr_anime_host', output: 4 }],\n  };\n  // ===================================================================\n  // An arr whose global variable is empty is not set up. That is fine, it is skipped.\n  const isSetUp = (name) => String(((args.userVariables || {}).global || {})[name] || '').trim() !== '';\n\n  if (!args.variables.user) { args.variables.user = {}; }\n  const user = args.variables.user;\n  if (!user.arrRoute) user.arrRoute = { asked: [], offline: false };\n  const state = user.arrRoute;\n\n  // The size of the original, by Radarr's own rule for what counts as 2160p.\n  const streams = (((args.originalLibraryFile || {}).ffProbeData) || {}).streams || [];\n  const video = streams.find((s) => s.codec_type === 'video'\n    && !(s.disposition && Number(s.disposition.attached_pic) === 1)) || {};\n  const is4k = Number(video.width) >= 3200 || Number(video.height) >= 2100;\n  const [own, other] = is4k ? ['uhd', 'hd'] : ['hd', 'uhd'];\n\n  const open = (pair) => PAIRS[pair].filter((arr) => isSetUp(arr.host) && !state.asked.includes(arr.host));\n  let next = open(own)[0];\n  if (!next && open(other).length) {\n    // The pair this file belongs to may be the one that could not be reached.\n    // The other one can know the same title, and must not claim the file then.\n    if (state.offline && state.asked.every((host) => PAIRS[own].some((arr) => arr.host === host))) {\n      open(other).forEach((arr) => state.asked.push(arr.host));\n      args.jobLog(`Arr update: not asking the ${is4k ? 'HD' : '4K'} arrs - they may know the same title, and an arr of this file's own pair could not be reached.`);\n    } else {\n      [next] = open(other);\n    }\n  }\n  if (!next) [next] = open('anime');\n\n  state.next = next || null;\n  if (next) {\n    state.asked.push(next.host);\n    args.jobLog(`Arr update: ${is4k ? '4K' : 'HD'} file (${video.width || '?'}x${video.height || '?'}) - asking the ${next.name}.`);\n  } else if (state.offline) {\n    args.jobLog('Arr update: an arr could not be reached and no other one knows this file. The new file is in place; the arr sees it on its next disk scan.');\n  } else if (state.asked.length) {\n    args.jobLog('Arr update: no arr knows this file - nothing to refresh.');\n  } else {\n    args.jobLog('Arr update: no Sonarr or Radarr is set up - nothing to refresh.');\n  }\n  return { outputFileObj: args.inputFileObj, outputNumber: next ? next.output : 4, variables: args.variables };\n};\n"
@@ -1143,8 +1143,8 @@
       "fpEnabled": true,
       "id": "radarrRoute",
       "position": {
-        "x": 800,
-        "y": 1190
+        "x": 1395,
+        "y": 1216
       },
       "inputsDB": {
         "code": "module.exports = async (args) => {\n  // Second half of \"Which Arr Next?\", which needs more ways out than one node has:\n  // leads to the Radarr picked there, or ends the flow.\n  //\n  //   output 1 -> 4K Radarr    output 2 -> HD Radarr    output 3 -> anime Radarr\n  //   output 4 -> nobody left to ask (not wired: the flow ends there)\n  const OUTPUT = { radarr_4k_host: 1, radarr_host: 2, radarr_anime_host: 3 };\n\n  const { next } = args.variables.user.arrRoute;\n  return { outputFileObj: args.inputFileObj, outputNumber: (next && OUTPUT[next.host]) || 4, variables: args.variables };\n};\n"
@@ -1158,11 +1158,83 @@
       "fpEnabled": true,
       "id": "arrOffline",
       "position": {
-        "x": 300,
-        "y": 1190
+        "x": 1160,
+        "y": 1074
       },
       "inputsDB": {
         "code": "module.exports = async (args) => {\n  // The arr that was just asked could not be reached: offline, wrong address or\n  // wrong key. The new file is already in the library, so that must not fail the\n  // job - the error is cleared and \"Which Arr Next?\" decides who else to ask.\n  args.variables.flowFailed = false;\n  const state = args.variables.user.arrRoute;\n  state.offline = true;\n  args.jobLog(`Arr update: the ${state.next.name} could not be reached (see the error above) - carrying on.`);\n  return { outputFileObj: args.inputFileObj, outputNumber: 1, variables: args.variables };\n};\n"
+      }
+    },
+    {
+      "name": "LOOK",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "labelLook",
+      "position": {
+        "x": 150,
+        "y": 0
+      }
+    },
+    {
+      "name": "DOLBY VISION 7",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "labelDv",
+      "position": {
+        "x": -15,
+        "y": 194
+      }
+    },
+    {
+      "name": "ENCODE",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "labelEncode",
+      "position": {
+        "x": 1170,
+        "y": 0
+      }
+    },
+    {
+      "name": "KEEP THE ORIGINAL",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "labelKeep",
+      "position": {
+        "x": 490,
+        "y": 744
+      }
+    },
+    {
+      "name": "CHECK",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "labelCheck",
+      "position": {
+        "x": 125,
+        "y": 1000
+      }
+    },
+    {
+      "name": "REPLACE",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "labelReplace",
+      "position": {
+        "x": 790,
+        "y": 1010
       }
     }
   ],

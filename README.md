@@ -7,7 +7,7 @@
 **Re-encodes films, shows and anime to AV1, and keeps the original when the new file doesn't hold up.**<br>
 One [Tdarr](https://github.com/HaveAGitGat/Tdarr) flow that checks every result before it replaces anything.
 
-[![Flow version](https://img.shields.io/badge/flow-v19.5-ffd24a?style=flat-square&labelColor=1d2326)](av1-flow.json)
+[![Flow version](https://img.shields.io/badge/flow-v19.5.1-ffd24a?style=flat-square&labelColor=1d2326)](av1-flow.json)
 ![Encoders](https://img.shields.io/badge/encodes_on-Intel_%C2%B7_NVIDIA_%C2%B7_CPU-ffd24a?style=flat-square&labelColor=1d2326)
 ![Quality check](https://img.shields.io/badge/checked_with-SSIMULACRA2-ffd24a?style=flat-square&labelColor=1d2326)
 ![Made for](https://img.shields.io/badge/made_for-Tdarr_in_Docker-ffd24a?style=flat-square&labelColor=1d2326)
@@ -200,6 +200,8 @@ yours has more to spare.
 
 ## How it works
 
+Blue labels in Tdarr's editor mark these steps. **Try** is the **Adaptive Quality** node in the Intel pipeline.
+
 1. **Look.** The flow reads the codec, bitrate, HDR type and scan type, and sends files that wouldn't gain anything
    straight to the end. In HDR files it also looks at frames from three points of the video, because that is where HDR10+
    is stored.
@@ -255,6 +257,7 @@ the job report. Remove your server addresses first.
 - Subtitles named S&S, Forced or Commentary are no longer taken for dialogue.
 - NVIDIA and CPU encodes must save at least a quarter too.
 - Cover art no longer turns into a second video track.
+- 19.5.1: The nodes are sorted into labelled sections. The flow does the same as 19.5.
 
 </details>
 
